@@ -116,3 +116,20 @@ def test_shell_marks_only_its_own_path():
     index = (ROOT / "docs" / "index.html").read_text()
     page = shell(index, title="t", description="d", path="/models", intro="", sections=[], base="")
     assert 'href="/models" aria-current="page"' in page and 'href="/intel" aria-current' not in page
+
+
+def test_page_is_visual_and_interactive_but_complete_without_javascript():
+    index = (ROOT / "docs" / "index.html").read_text()
+    e = _evidence({"big": 0.9, "mid": 0.8, "tiny": 0.2, "rival": 0.7})
+    page = intel.render_page(index, e, {"status": "pending"}, "")
+    assert page.count('role="tabpanel"') == 4  # every job is in the HTML, so the page works with scripts off
+    assert 'id="budget"' in page and 'class="tabs"' in page and "data-lab=" in page
+    assert page.count("<svg") >= 5 and 'data-out="50"' in page  # value maps, and prices ride on the rows for the budget filter
+    assert page.count("<tr") > 8 and "<details" in page  # method text sits behind a disclosure, not in the way
+
+
+def test_heat_cells_carry_the_score_in_a_tooltip_not_in_the_cell():
+    index = (ROOT / "docs" / "index.html").read_text()
+    e = _evidence({"big": 0.9, "mid": 0.8})
+    page = intel.render_page(index, e, {"status": "pending"}, "")
+    assert "big · FrontierSWE: 0.9 · rank 1 of 2 · max" in page

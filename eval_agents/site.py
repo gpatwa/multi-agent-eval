@@ -74,7 +74,7 @@ SOURCES = {
                   ("Claude Fable 5.1", "https://platform.claude.com/docs/en/models/fable-5-1/overview"),
                   ("Claude Haiku 5.5", "https://platform.claude.com/docs/en/models/haiku-5-5/overview"),
                   ("Claude Sonnet 5.5 announcement", "https://www.anthropic.com/claude-sonnet-5-5")],
-    "OpenAI": [("API model list (GPT-6 Astra, 6.1 Sol, 6.1 Terra, Luna)", "https://developers.openai.com/api/docs/models"),
+    "OpenAI": [("API model list (GPT-6.3 Astra, 6.2 Sol, 6.1 Terra, Luna)", "https://developers.openai.com/api/docs/models"),
                ("Introducing GPT-6 Sol and Luna", "https://openai.com/index/introducing-gpt-6-sol-and-luna/"),
                ("Latest model guidance", "https://developers.openai.com/api/docs/guides/latest-model")],
     "Google": [("Introducing Gemini 4 Argon", "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/"),

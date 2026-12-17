@@ -272,15 +272,17 @@ EXTRA_CSS = """
 """
 
 
-def shell(index_html: str, *, title: str, description: str, path: str, intro: str, sections: list[str], base: str) -> str:
+def shell(index_html: str, *, title: str, description: str, path: str, intro: str, sections: list[str], base: str,
+          extra_css: str = "", script_extra: str = "") -> str:
     """A whole generated page built from the shared pieces of index.html (stylesheet, header, footer, script), so every
     generated page keeps the front page's design. `path` is the page's own URL path, marked as current in the nav."""
-    style = _between(index_html, "<style>", "</style>").replace("</style>", EXTRA_CSS + "</style>")
+    style = _between(index_html, "<style>", "</style>").replace("</style>", EXTRA_CSS + extra_css + "</style>")
     header = _between(index_html, "<header>", "</header>")
     header = re.sub(r'href="#(\w+)"', r'href="/#\1"', header)
     header = header.replace('href="/#top"', 'href="/"').replace(f'<a href="{path}">', f'<a href="{path}" aria-current="page">')
     footer = _between(index_html, "<footer", "</footer>")
     script = _between(index_html, "<script>\n(function", "</script>")
+    extra_script = f"<script>\n{script_extra}\n</script>\n" if script_extra else ""
     fonts = "\n".join(re.findall(r'<link (?:rel="preconnect"|href="https://fonts)[^>]*>', index_html))
     url = f"{base}{path}" if base else ""
     meta = [f'<meta name="description" content="{esc(description, quote=True)}">', '<meta name="robots" content="index, follow">',
@@ -293,7 +295,7 @@ def shell(index_html: str, *, title: str, description: str, path: str, intro: st
     body = "\n".join(f'  <section class="wrap-wide">{s}</section>' for s in sections if s)
     return (f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             + "\n".join(meta) + f'\n<title>{esc(title)}</title>\n{fonts}\n{style}\n</head>\n<body>\n\n{header}\n\n<main id="top">\n{intro}\n{body}\n</main>\n\n'
-            f'{footer}\n\n{script}\n</body>\n</html>\n')
+            f'{footer}\n\n{script}\n{extra_script}</body>\n</html>\n')
 
 
 def render_page(index_html: str, m: dict, data: dict, base: str) -> str:
