@@ -97,7 +97,7 @@
    "org": "Anthropic"
   }
  ],
- "fetched": "2026-12-16",
+ "fetched": "2026-12-17",
  "field_since": "2026-09-01",
  "missing_benchmarks": [],
  "models": {
@@ -331,7 +331,7 @@
    "benchmarks": 8,
    "org": "Moonshot",
    "price": {
-    "in": 0.21,
+    "in": 0.207,
     "openrouter_id": "moonshotai/kimi-k3.1-pro",
     "out": 8.1
    },
