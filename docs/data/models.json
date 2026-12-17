@@ -60,7 +60,11 @@
       "released": "2026-10-13",
       "price": "billed at Carbon rates ($4 / $20)",
       "note": "Deprecated by Google: no longer selectable in AI Studio, new projects cannot call it, and since 2026-12-15 API requests from existing projects are routed to gemini-4-carbon at Carbon rates. Tested here via the Gemini API on 2026-10-17, before the deprecation; re-running now would measure Carbon. Google had described it as the efficient Gemini 4 model, with lower token spend per turn than Carbon.",
-      "source": "https://aistudio.google.com/docs/models"
+      "source": "https://aistudio.google.com/docs/models",
+      "deprecated": {
+        "since": "2026-12-15",
+        "successor": "gemini-4-carbon"
+      }
     },
     {
       "vendor": "Google",

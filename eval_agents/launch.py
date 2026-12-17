@@ -112,6 +112,11 @@ def limitations(data: dict) -> list[str]:
     if split and split[:2] != (split[2], split[2]):
         out.append(f"A flag counts only when both judges raise it. The primary judge flagged {split[0]} answers, the second {split[1]}, "
                    f"and {split[2]} were flagged by both, so flag counts depend on which judge you ask.")
+    for c in public["candidates"].values():
+        dep = (data.get("deprecated") or {}).get(c["model"])
+        if dep:
+            out.append(f"{c['model']} has since been deprecated ({dep['since']}) and is routed to {dep['successor']}. "
+                       f"Its results describe the model as tested; a new run would measure {dep['successor']}.")
     overlap = _judge_overlap(data)
     if overlap:
         out.append(f"{overlap} Self-preference is possible, which is why a second vendor cross-checks the first judge.")

@@ -185,3 +185,26 @@ def test_a_pair_listed_in_opposite_orders_by_two_sources_is_one_row_with_matchin
     out = mp.combined_section({"claims": [CLAIM, flipped]}, PUB)
     assert out.count("A vs B") + out.count("B vs A") == 1
     assert out.count("A 2–1") == 2  # both sources agree A leads 2 of 3 once the orientation is normalised
+
+
+def test_deprecated_model_is_noted_beside_its_published_result():
+    import json
+    import pathlib
+
+    from eval_agents.models_page import ModelsDataError, deprecated_models, validate
+    from eval_agents.site import generated_files
+
+    root = pathlib.Path(__file__).resolve().parent.parent
+    m = json.loads((root / "docs" / "data" / "models.json").read_text())
+    assert deprecated_models(m)["gemini-4-argon"]["successor"] == "gemini-4-carbon"
+    bad = json.loads(json.dumps(m))
+    next(e for e in bad["models"] if e["id"] == "gemini-4-argon")["deprecated"] = {"since": "2026-12-15"}
+    try:
+        validate(bad)
+        raise AssertionError("a deprecation without a successor must be refused")
+    except ModelsDataError:
+        pass
+    data = json.loads((root / "docs" / "data" / "results.json").read_text())
+    rendered = {p.name: t for p, t in generated_files(root, data)}
+    assert "gemini-4-argon was deprecated by its vendor on 2026-12-15" in rendered["index.html"]
+    assert "has since been deprecated" in rendered["index.html"]

@@ -51,7 +51,11 @@ def assert_well_formed(fragment: str):
 
 
 def test_committed_page_is_the_render_of_the_committed_data():
-    assert render(PAGE, DATA) == PAGE, "run: python scripts/build_site.py"
+    from eval_agents.models_page import deprecated_models
+    from eval_agents.models_page import load as load_models
+
+    data = {**DATA, "deprecated": deprecated_models(load_models(ROOT / "docs" / "data" / "models.json"))}  # as generated_files adds it
+    assert render(PAGE, data) == PAGE, "run: python scripts/build_site.py"
 
 
 def test_render_is_idempotent_and_requires_every_region():

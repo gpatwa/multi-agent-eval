@@ -222,6 +222,12 @@ def verdict(data: dict) -> str:
     return " ".join(out)
 
 
+def deprecation_note(model: str, dep: dict, data: dict) -> str:
+    when = (data.get("run_date") or data["generated"])[:10]
+    return (f"{model} was deprecated by its vendor on {dep['since']}: requests now go to {dep['successor']}. "
+            f"These results are for {model} as tested on {when}; a new run would measure {dep['successor']} instead.")
+
+
 def scoreboard(data: dict) -> str:
     """The hero's ranked table: what ran, how it scored, and which models raised flags. Pending runs claim nothing."""
     if data["status"] != "published":
@@ -267,6 +273,10 @@ def scoreboard(data: dict) -> str:
         notes.append("Cost is not scored in this run.")
     if any("CLI" in _label(c["provider"]) for c in cands.values()):
         notes.append("Latency marked CLI includes agent-CLI startup.")
+    for n in ranking:
+        dep = (data.get("deprecated") or {}).get(cands[n]["model"])
+        if dep:
+            notes.append(deprecation_note(cands[n]["model"], dep, data))
     return (f'\n      <p class="verdict">{verdict(data)}</p>\n      <div class="sb-scroll"><table class="scoreboard">\n        <thead><tr>'
             f'<th>Rank</th><th>Model</th><th>Composite</th><th>Quality</th><th>Latency</th><th>Guardrail</th>{head_topics}</tr></thead>\n        <tbody>\n          '
             + "\n          ".join(rows) + f'\n        </tbody>\n      </table></div>\n      <p class="sb-meta">{meta}.</p>\n'
@@ -652,7 +662,11 @@ def generated_files(root, data: dict, history: dict | None = None) -> list[tuple
 
     from .history import load as load_history
 
+    from .models_page import deprecated_models
+    from .models_page import load as _load_models
+
     root = pathlib.Path(root)
+    data = {**data, "deprecated": deprecated_models(_load_models(root / "docs" / "data" / "models.json"))}
     docs, page, readme = root / "docs", root / "docs" / "index.html", root / "README.md"
     data = {**data, "history": history if history is not None else load_history(docs / "data" / "history.json")}
     files = [(page, render(page.read_text(), data))]

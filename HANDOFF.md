@@ -1,75 +1,62 @@
-# Handoff (updated 2026-10-27)
+# The Model Ledger: handoff (2026-12-17)
 
-Read this first. It is the state of **The Model Ledger** (repo `gpatwa/multi-agent-eval`) as of the end of the last session. Delete it once you have absorbed it.
+Written for a fresh Claude session. This file is tracked in git; do not add secrets to it. The Model Ledger (repo `gpatwa/multi-agent-eval`) is a self-hosted multi-provider LLM evaluation harness whose results flow through an automated pipeline into a generated site at https://eval.aveto.dev (Cloudflare Pages). Reference workload: support-ticket triage (40 public tickets, 20 held-out). The user wants published results accurate, fully automated and presented honestly.
 
-## What this is
+## Rules that carry over
+- **Nothing is posted publicly without the user's explicit go-ahead** (Hacker News, Reddit, X, LinkedIn, dev.to, PRs on other people's repos). The user posts; drafts are in `launch/kit/` (gitignored). The GitHub release `results-2026-10-17` is already public.
+- **Do not run evals that burn tokens.** The user stopped a Fable 5.2 run ("it eat token like crazy") and said not to add it. Candidates stay at claude-opus-5-5, gpt-6-astra, gemini-4-argon. Ask before any run that adds a candidate. No API keys for now (AutomationBench and a priced cost lane are parked).
+- **Ranking rule:** a flagged model never ranks above a clean one. **Flag rule:** a judge-raised flag counts only when both judges raise it.
+- **Automate everything, staff-engineer design.** No manual steps for the user; credentials are the only irreducible one.
+- **Verify claims from primary sources with raw `curl`**; summaries of fetched pages are lossy. State only what the data supports. Vendors' pages have machine-readable `.md` versions (append `.md`): `developers.openai.com/api/docs/models/<id>.md`, `aistudio.google.com/docs/models/<id>.md`, `ai.google.dev/gemini-api/docs/pricing.md`, `platform.claude.com/docs/en/models/<slug>/overview.md`.
+- **The user wants visual, interactive storytelling, not walls of text** (said 2026-12-17). Charts and controls first, a short caption, detail behind a disclosure.
+- Commit trailer: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`. Push with `git push origin HEAD:main` then `git push origin HEAD`, and check `gh run list` after (a run takes ~1 minute to register; wait on the head SHA). Use Python, not `sed -i`, on macOS. Never use bare `git stash`. Pronouns: they/them for the user.
+- Commit or push only when the user asks; they have asked each time so far ("commit and push", "merge it to main and publish").
 
-A self-hosted, multi-provider LLM evaluation harness with a fully automated results pipeline and a landing page at **https://eval.aveto.dev**. Reference workload: support-ticket triage (40 public tickets, 20 held-out). Candidates run on subscriptions (Claude Code CLI, Codex CLI) and the Gemini API. An LLM judge scores answers, a second judge from a different vendor cross-checks, and the page is generated from the published data.
+## State (2026-12-17)
+- Branch `claude/handoff-review-planning-b8ecc2` and `main` carry the same work; `main` also gets a daily bot commit ("Refresh model releases and independent evidence", 06:17 UTC). Always `git fetch` and `git merge --ff-only origin/main` before starting.
+- Last user-approved merge: `31b761c` (Intelligence page and Models-page updates), CI and Deploy green, live pages verified. A later commit adds the **Argon deprecation note on the front page** and this handoff (see "Just done"). Full suite: 424 passed, 19 skipped.
+- Live: https://eval.aveto.dev (front page), `/models`, `/intel`. Release `results-2026-10-17` public.
+- Published run (answers 2026-10-17, effort `low`): rank 1 `gpt-6-astra` (composite 0.97, 0 flags), 2 `claude-opus-5-5` (0.70, 0), 3 `gemini-4-argon` (0.68; confirmed flags 1 public, 1 held-out). Quality: Opus 4.94, Argon 4.89, Astra 4.80. Judges agree on rank (rho 1.00). Cost not scored. Results have not changed since 2026-11-11.
+- **A separate session was started (task "Fix Artificial Analysis parser and masked refresh failures") and runs independently.** It has not reported to this session. Check `git log origin/main` and open worktrees before touching `eval_agents/refresh_models.py` or `.github/workflows/refresh-models.yml`, to avoid duplicate work. Nothing from it is merged as of this writing.
+- Other worktrees exist (`nice-lewin-e4ebde`, the main checkout); not touched. `.pipeline/` (gitignored) holds partial `claude-fable-*` run dirs from the stopped attempt; harmless.
 
-## Where things stand
+## What was built this stretch
+1. **Models page refresh (2026-12-16 from vendor pages).** Added GPT-6.3 Astra (released 2026-12-11 per OpenAI's changelog, $8/$40), GPT-6.2 Sol, Gemini 4 Neon ($3/$15, no release date given, Google says "November 2026"), Gemini 4 Hydrogen ($1.50/$7.50). Gemini 4 Carbon is now $4/$20. OpenAI GPT-6 Astra and 6.1 Sol are marked "earlier". Gemini 3.8 Flash: $0.75/$3.75 until 2026-12-31, then $1.50/$7.50.
+2. **Gemini 4 Argon is deprecated by Google.** No longer selectable in AI Studio; since 2026-12-15 API requests route to `gemini-4-carbon` at Carbon rates. Our published Argon answers are real Argon from 2026-10-17; a re-run would measure Carbon. `docs/data/models.json` marks the entry `"deprecated": {"since": "2026-12-15", "successor": "gemini-4-carbon"}` (validated in `models_page.validate`); `site.generated_files` injects `data["deprecated"]`, and the front-page scoreboard note and the Limits list say so automatically (`site.deprecation_note`, `launch.limitations`). Any tested model with that field gets the same note.
+3. **Intelligence page `/intel`** (new, wholly generated, nav link "Intelligence"). Pipeline: `eval_agents/evidence.py` (Epoch AI benchmark zip, CC BY 4.0, plus OpenRouter prices, into `docs/data/evidence.json`; JOBS maps 4 jobs to 21 hand-picked benchmarks with explicit score columns; field = models released on or after 2026-09-01 with at least 8 scored benchmarks) then `eval_agents/intel.py` (ranking: rank per benchmark, mean rank per job, no averaging of scores, coverage at least 60%, close call under 0.5 places, value pick at most 40% of leader's output price and within 3 places). UI: four pick cards, job tabs, budget slider, lab chips, rank heat grid, price-versus-rank value map with best-for-price frontier, bump chart of our three tested models against our run, Epoch index dot plot, method in a `<details>`. Works with JavaScript off (all job panels in the HTML). `models_page.shell(...)` is the shared page shell (`extra_css`, `script_extra`).
+4. **Daily refresh** (`.github/workflows/refresh-models.yml`) now also runs `scripts/refresh_evidence.py` (exit 3 on a bad source, no write; the fetch date alone is not a change) and commits `docs/data/evidence.json` and `docs/intel.html` too. It has fired successfully on the new code (`aaafc62`).
 
-- Branch `claude/handoff-review-planning-b8ecc2` is in step with `main`. Push to both: `git push origin HEAD:main HEAD:claude/handoff-review-planning-b8ecc2`. Check `gh run list` after every push.
-- **Published run (2026-10-17, effort `low` for all):** rank 1 `gpt-6-astra` (composite 0.97, 0 flags), 2 `claude-opus-5-5` (0.70, 0 flags), 3 `gemini-4-argon` (0.68; 1 flag on the public suite, 3 on held-out). Two judges agree (Spearman rho 1.00). Cost is **not scored** (weight 0, nothing priced). Published history has 3 entries (the third records the Claude and Gemini model swaps).
-- **Ranking rule (user decision):** any candidate with a guardrail flag ranks below every clean candidate; within each group by composite. Implemented in `eval_agents/report.py:rank`, recomputed in `publish.py`.
-- Page, README results, sitemap, robots, `feed.xml`, `history.json` and `docs/results/` are generated and live. MIT license added. Launch playbook and drafts exist (`launch/PLAYBOOK.md`, `launch/kit/`); **nothing has been posted anywhere.**
-- 2026-10-27: CI on the publish commit had failed because AutomationBench's unpinned `verifiers` resolved to 0.4.0, which removed `verifiers.types`. `requirements-automationbench.txt` now pins `verifiers==0.3.1`. Confirm the next CI run is green.
+## Broken or half-done
+- **Artificial Analysis parser is broken** (found 2026-12-16): AA's leaderboard page changed; `parse_artificial_analysis` now gets bare `{slug,name}` stubs (data moved into `{"release":{"slug":...},"name":"... (Max, ...)"}` variant objects). `scripts/refresh_models.py` prints "problem: artificial analysis: no readable rows" and the three AA tables in `models.json` are frozen at 2026-11-13. AA also dropped GPT-6 Astra (lists GPT-6.3/6.2 Astra) and Argon is deprecated, so decide which models its tables cover. Being fixed by the separate session above.
+- **Refresh failures are masked:** workflow steps pipe through `| tee` with no `pipefail`, so exit code 3 shows as success. Same session is fixing it (intended: warn in the step summary and fail the job at the end, after the commit step, so good data still ships).
+- Fable 5.2 run (stopped by the user, do not resume). Cause of the Claude CLI failures unknown (possibly quota).
+- Claude CLI login: works from the Bash tool on 2026-12-16 (`env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u ANTHROPIC_BASE_URL claude ...`); the user's shell exports an invalid `ANTHROPIC_API_KEY`; `release.yaml env_unset` strips it for pipeline runs.
+- Models-page limits: Google's benchmark table is hand-transcribed from an image and will not refresh (it also describes Argon, now deprecated); OpenAI's launch post and Arena return 403; no OpenAI vendor benchmark table; open-weight labs not added; `unreviewed` IDs still include GPT-6.2 Astra and older/odd IDs.
+- Intelligence-page limits: benchmark choice per job is the author's judgment (`evidence.py`); Epoch's effort settings are not our `low`; Epoch scores are best reported settings; models without OpenRouter prices (e.g. Meta Muse) are not on the value map; one benchmark backs "Factual accuracy".
 
-## What is blocking: nothing
+## Verified vs not verified
+- Verified: `.venv/bin/python -m pytest tests -q` = 424 passed, 19 skipped; `python scripts/build_site.py --check` fresh; `/intel` and `/models` render in the browser (desktop and 375px phone width, no page-level sideways scroll, no console errors); tabs, budget slider and lab filter update the grid, map and "best within budget" line; live `/intel` and `/models` served the 2026-12-16 content after deploy.
+- Not verified: the front-page Argon note live on https://eval.aveto.dev (check after the deploy); light-theme appearance of `/intel`; keyboard-only use of the charts beyond focus styles; screen-reader behaviour of the SVG charts (they have `aria-label`s and `data-tip` text only).
 
-The Claude Code login works again (checked 2026-10-27: `claude -p ... --model claude-opus-5-5` returns `ok`), and `pipeline.py status` shows every candidate ready for both suites. To refresh results after a model change: edit the candidate line in `config.triage.mixed.yaml` and `config.triage.mixed.codex-judge.yaml` by hand (the pipeline then reports `stale-model` for that candidate only), then run `python scripts/pipeline.py tick --publish --loop --interval 900` in the background. It re-runs only the stale candidate, re-scores with Codex, gates, publishes, adds a history row (with any regression), and refreshes `launch/kit/`. Probe a new model on its CLI first; Codex rejects most non-Astra GPT models on a ChatGPT login.
+## Decisions worth knowing
+- Dark "instrument panel" design; MIT license; site domain `eval.aveto.dev` via `release.yaml` `site.url`.
+- Held-out ticket text and IDs are never published (aggregates only).
+- Claims policy: vendor-reported benchmarks are labelled and kept apart from measured results; scores never averaged across benchmarks; independent sources preferred; effort mismatches are flagged.
+- Flags: `policy_critical` and `action_contradiction` are judge-raised; `pii_echo` is code-raised and counts alone. All Argon flags are `action_contradiction`.
+- Gemini 4 Carbon, Gemini 4 Neon, GPT-6.3 Astra and Claude Fable 5.2 exist and are NOT tested here; the Models page says so.
 
-## Decisions the user has made (do not relitigate)
+## Gotchas
+- `scripts/pipeline.py tick --publish` commits by itself (docs, history, README, feed). Commit code first, then tick, then push all together, or CI fails on the intermediate commit.
+- `generated` in `results.json` is publish time; `run_date` is when the answers were produced; pages use `run_date`.
+- Never hand-edit AUTO regions in `docs/index.html`/README, or `docs/models.html`, `docs/intel.html`, `sitemap.xml`, `robots.txt`, `feed.xml`; run `python scripts/build_site.py` (`--check` verifies). `tests/test_site.py` renders with `deprecated` injected the same way `generated_files` does.
+- Cloudflare and some vendors block Python's default User-Agent; every HTTP call sets one. Do not print huge parsed dicts to the terminal (a debug print of AA's rows wasted a lot of context).
+- Reveal-on-scroll animation (`.reveal`) makes screenshots look dim or empty mid-transition; force `opacity:1` in the page before judging a screenshot.
+- Preview: `.claude/launch.json` has a `docs` entry (static server on port 8402); open `/intel.html`, `/models.html` (no clean URLs locally).
+- `.gitignore` has `results*/`; `docs/results/` is un-ignored. Do not delete `results-*/` run directories. `scripts/bump_model.py` is unsafe for ID prefixes.
 
-- **No API keys for now.** AutomationBench needs tool calling, so API providers only (about $27 for one trial each, about $80 for three). The user said it is not worth it without a clear return. A priced cost lane for triage is also parked. Only `GEMINI_API_KEY` exists in `.env`.
-- Site is `eval.aveto.dev`, everything on Cloudflare. `release.yaml` `site.url` is the single source for the domain.
-- Flagged models rank below clean ones. MIT license. Dark "instrument panel" design.
-- No manual steps for the user other than credentials. Verify vendor and model claims from primary sources. Never post publicly or open pull requests on other people's repos without asking.
-
-## Model landscape (rechecked 2026-11-04; vendor pages for Anthropic, OpenAI, Google; nothing changed for the tested vendors since 2026-10-27)
-
-- Anthropic: Fable 5.1 (`claude-fable-5-1`, $10/$50), Opus 5.5 (`claude-opus-5-5`, $4/$20, the published Claude), Sonnet 5.5 (`claude-sonnet-5-5`, $2/$10), Haiku 5.5 (`claude-haiku-5-5`, from $0.10/$0.50, for routing and classification). Opus 5, Fable 5, Sonnet 5 and Haiku 4.5 are legacy. Fable 5.1, Sonnet 5.5 and Haiku 5.5 have not been tried on the Claude Code CLI.
-- OpenAI: `gpt-6-astra` ($10/$50, the published GPT), `gpt-6.1-sol` ($2/$10), **`gpt-6.1-terra` ($1/$5, new)**, `gpt-6-luna` ($0.10/$0.50). **Only `gpt-6-astra` runs on the ChatGPT-account Codex lane**: Sol, Terra, `gpt-6-sol` and Luna all return "not supported ... with a ChatGPT account" (probed 2026-10-27). The rest need an OpenAI API key (Sol about $1 for the triage suites, an estimate).
-- Google: **`gemini-4-argon` is GA (2026-10-13)** and is the published Gemini. Per Google's pricing page: $2 in / $10 out (thinking billed as output) / $0.10 cached through 2026-11-30, then $4 / $20 / $0.20 from 2026-12-01; no prompt-length tiers. The Pro-tier `gemini-3.1-pro-preview` is still listed. `gemini-3.8-flash` is the newest Flash ($0.75/$3.75 until 2026-12-31).
-- Google's docs moved to `aistudio.google.com/docs/...` (the old `ai.google.dev/gemini-api/docs/...` URLs 301 there). Gemini 4 Argon is Google's only Gemini 4 model and its "flagship reasoning model"; a tracker's "Gemini 4 Carbon" is NOT on Google's models page or changelog. `gemini-2.5-pro` / `2.5-flash` are deprecated (reroute to 3.8-flash / 3.5-flash-lite on 2026-12-01). The OpenAI model page's "View more" list was not expanded, so a newer OpenAI model can't be ruled out from it.
-- Others (trackers, not vendor pages; less certain; add Tencent Hy4 2026-11-04, Kimi K3.1 Pro open weights promised by 2026-11-04 but unconfirmed, Google/Meta/DeepSeek releases forecast for 5 and 23 Nov): Grok 4.7, DeepSeek V4.1 Flash (refreshed 2026-10-17), Kimi K3.1 Pro (2026-10-23), GLM 5.3, Qwen3.8-Omni-Flash, Meta Muse Spark 1.3. Trackers also list "GPT-6 Pro" and a Claude "Duet" preview; neither appears on the vendors' model pages, so treat them as unverified.
-- The `SOURCES` map in `eval_agents/site.py` drives the page's Sources section (updated 2026-10-27). The README's "Keeping model IDs and pricing current" table and the non-published configs were updated the same day (Gemini candidate to Argon with its pricing); judges were left as they were.
-
-## Flag rule (changed 2026-11-10)
-
-A judge-raised flag (`policy_critical`, `action_contradiction`) now counts toward the gate and ranking only when **both** judges raise the same flag on the same answer; code-raised flags (`pii_echo`) count alone (`eval_agents/publish.py: confirmed_flags / apply_flag_rule`). Each candidate in `results.json` carries `flags_by_judge` (primary, second, confirmed). The same answers were re-counted, so Argon's flags went 4 -> 2 (public 1, held-out 3 -> 1) and history has a note on that row. The Astra second judge flagged 4 Opus 5.5 public answers that the Opus judge did not, so flag counts depend on the judge. The already-public GitHub release notes still say the old counts.
-
-## Models page (added 2026-11-10)
-
-`docs/models.html` (wholly generated, `/models`) lists each vendor's models (ID, status, release date, price, source link, "tested here") plus vendor-reported benchmark tables kept apart from our measured ranking. Data: `docs/data/models.json`; code: `eval_agents/models_page.py`, `eval_agents/refresh_models.py`, `scripts/refresh_models.py`. Anthropic rows are rewritten from its `…/models/<slug>/overview.md` pages; OpenAI and Google pages are only watched (new IDs show as "not yet reviewed"), so their rows are curated. `.github/workflows/refresh-models.yml` runs daily, commits changes and triggers the deploy. **Gemini 4 Carbon (`gemini-4-carbon`) is on Google's model page as its most capable model; Argon is the efficient one.** Earlier notes saying Carbon was unconfirmed were wrong, and Fable 5.2 (`claude-fable-5-2`, released 2026-11-09) is Anthropic's latest Fable. Neither is in the published run.
-
-## How the system works (what you need to know)
-
-- `release.yaml` declares the release (configs, suites, site, repo metadata). `scripts/pipeline.py tick [--publish] [--loop]` runs missing candidates, merges, re-scores with the second judge, gates (`eval_agents/publish.py`), writes `docs/data/results.json` and `history.json`, re-renders generated files and commits. State is in `.pipeline/` (gitignored). Exit codes 0/1/2/75. Cooldowns are per provider (`run:<candidate>`, `judge:primary`, `judge:second`) and 20 minutes after a quota stop.
-- **Generated files:** never hand-edit `<!-- AUTO:name -->` regions in `docs/index.html` or README, nor `docs/sitemap.xml`, `robots.txt`, `feed.xml`. Run `python scripts/build_site.py` (`--check` verifies freshness). CI fails if they are stale. To rewrite files without committing, run `pipeline.py tick` with no `--publish`, then commit code and docs together.
-- Page sections generated from data (AUTO regions in `docs/index.html`): `scoreboard` (the hero's ranked table and verdict), `readout` (findings and limits side by side), `proof` (chart and per-topic table), `walkthrough`, `history`, `sources`, `method_judges`, plus `head`. Section order is results first (scoreboard, read-out, proof, walkthrough, history, method, sources), then the generic problem, use-case and coverage sections. Redesigned 2026-11-06; the older hero panels, stat tiles and tested-models block are gone.
-- `scripts/launch_kit.py` writes channel drafts into `launch/kit/` (gitignored); it exits 2 when results are not ready. `launch/PLAYBOOK.md` says where to post and who posts. **A person posts; do not post for the user.**
-- Deploy: `.github/workflows/deploy-site.yml` on pushes touching `docs/**`, `release.yaml` or the script. It needs only `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (already GitHub secrets; Cloudflare zone `aveto.dev`). It creates the Pages domain and proxied CNAME, verifies, and pings IndexNow. Google Search Console is set up by the user (sitemap submitted; status was still "Couldn't fetch", which is normal until Google's first crawl).
-
-## Gotchas learned the hard way
-
-- Cloudflare blocks Python's default User-Agent (403, error 1010): every HTTP call sets one.
-- `.gitignore` has `results*/`; `docs/results/` is explicitly un-ignored. A test guards it. Do not delete any `results-*/` run directory.
-- Pipeline runs now go stale when the config model or effort changes (`stale-model`, `stale-effort` in `Pipeline.health`).
-- Do not use `scripts/bump_model.py` for IDs that are prefixes of other IDs (`claude-opus-5` inside `claude-opus-5-5`). A hardening task ran in another session; check whether it landed before using it, and otherwise edit configs by hand.
-- `env_unset` in `release.yaml` strips `ANTHROPIC_AUTH_TOKEN` and `ANTHROPIC_BASE_URL`; the desktop app injects them and they would route the CLI through its proxy.
-- Claude CLI token counts (cached harness tokens) and Codex counts (about 16.7k input for a one-word prompt) are not model cost. Real cost needs an API-key lane.
-- macOS: `sed -i` needs a backup suffix; use Python for edits. The Bash approval check has failed transiently before; waiting and retrying once worked.
-- Tests: `.venv/bin/python -m pytest -q` (378 passed, 19 skipped). AutomationBench tests only run with `requirements-automationbench.txt` installed (CI does this).
-
-## Open follow-ups (none blocking)
-
-1. Decide whether to add more tiers as candidates: Claude Fable 5.1 (same price tier as Astra) and Sonnet or Haiku 5.5 via Claude Code (untested on the CLI), and GPT-6.1 Sol or Terra (needs an `OPENAI_API_KEY`).
-2. A priced cost lane for triage (about $5 for all three vendors, an estimate) needs Anthropic and OpenAI API keys. The user chose to skip API keys for now.
-3. AutomationBench lane: needs full runs for all three vendors at matched effort with API keys (about $27 for one trial each, about $80 for three). The user judged it not worth it without a clear return.
-4. Composite ranking bug for a candidate whose answers all errored; a judge-parse retry; a Codex `service_tier` override (untested).
-5. The data side of the launch is ready (published, cross-checked, licensed). The user decides when to post; follow `launch/PLAYBOOK.md`. Re-run `python scripts/launch_kit.py` first.
-6. Argon's price doubles on 2026-12-01; the page does not show cost, but note it if cost scoring is added.
-
-## User preferences
-
-Concise recommendations. Commit and push each discrete unit. Verify claims from primary sources. Never fabricate logos, testimonials or outputs. Commit trailer: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`. Memory notes live in `~/.claude/projects/-Users-gopalpatwa-opt-multi-agent-eval/memory/`.
+## Next actions
+1. After the push, confirm CI and Deploy are green and the front page shows the Argon note (needs go-ahead: no).
+2. Check on the separate AA/workflow session; when it lands, re-run the suite, `build_site.py --check`, and `refresh_models.py` and confirm the AA tables update (needs go-ahead: no; merging its work is the user's call).
+3. User decides whether to post the launch drafts (`launch/PLAYBOOK.md` order: Show HN, then X/LinkedIn, one Reddit sub). Before posting re-check vendor pages: the likely "why not the latest?" questions are now GPT-6.3 Astra, Gemini 4 Carbon/Neon and Fable 5.2 (needs go-ahead: yes, never post for the user).
+4. Optional, only if asked: add GPT-6.2 Astra and other unreviewed IDs to the Models page; open-weight labs from verified primary pages; test Carbon/Neon/GPT-6.3 (token cost: ask first; the user declined Fable 5.2); a "Neon vs Argon" refresh of the Google vendor table.
+5. Optional, never answered: make the Codex `service_tier` overridable for the judge only (`-c service_tier=...` in `CodexProvider`) so published GPT latency stays comparable (needs go-ahead: yes).

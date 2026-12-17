@@ -37,6 +37,12 @@ def load(path) -> dict:
     return json.loads(path.read_text()) if path.exists() else {}
 
 
+def deprecated_models(m: dict) -> dict[str, dict]:
+    """model id -> {since, successor} for every model its vendor has deprecated. The front page uses this to say so
+    beside any tested model, so a retired model is never presented as if it were still what you would get today."""
+    return {e["id"]: e["deprecated"] for e in (m or {}).get("models", []) if e.get("deprecated")}
+
+
 def validate(m: dict) -> None:
     """Refuse data that would put an unsourced or malformed claim on the page."""
     if not m:
@@ -54,6 +60,11 @@ def validate(m: dict) -> None:
             raise ModelsDataError(f"{e['id']}: source must be an https URL")
         if e.get("released"):
             date.fromisoformat(e["released"])
+        if "deprecated" in e:
+            d = e["deprecated"]
+            date.fromisoformat(d["since"])
+            if not d.get("successor"):
+                raise ModelsDataError(f"{e['id']}: deprecated needs a successor")
     for c in m.get("claims", []):
         for k in ("title", "source", "date", "vendor", "models", "rows"):
             if not c.get(k):
