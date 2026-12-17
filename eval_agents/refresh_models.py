@@ -70,11 +70,20 @@ def model_ids(text: str, pattern: str) -> set[str]:
 
 
 AA_URL = "https://artificialanalysis.ai/leaderboards/models"
-# column -> (our model ID, Artificial Analysis slug per effort tier). Argon has one listed variant, "High".
+# column -> (our model ID, release slug on Artificial Analysis, AA effort variant to use per tier). A tier a model has no
+# variant for is left out of that table. "highest" is the highest effort AA lists for that model: Max for Opus and
+# Astra; Carbon and Argon top out at High. Argon was deprecated by Google on 2026-12-15 (calls route to Carbon) but
+# AA still lists it and it is the Gemini model our own runs used, so it stays beside Carbon.
 AA_MODELS = {
-    "Opus 5.5": ("claude-opus-5-5", {"low": "claude-opus-5-5-low", "high": "claude-opus-5-5-high", "highest": "claude-opus-5-5"}),
-    "GPT-6 Astra": ("gpt-6-astra", {"low": "gpt-6-astra-low", "high": "gpt-6-astra-high", "highest": "gpt-6-astra"}),
-    "Gemini 4 Argon": ("gemini-4-argon", {"high": "gemini-4-argon", "highest": "gemini-4-argon"}),
+    "Opus 5.5": ("claude-opus-5-5", "claude-opus-5-5", {"low": "low", "high": "high", "highest": "max"}),
+    "GPT-6.3 Astra": ("gpt-6-3-astra", "gpt-6-3-astra", {"low": "low", "high": "high", "highest": "max"}),
+    "Gemini 4 Carbon": ("gemini-4-carbon", "gemini-4-carbon", {"low": "low", "high": "high", "highest": "high"}),
+    "Gemini 4 Argon": ("gemini-4-argon", "gemini-4-argon", {"high": "high", "highest": "high"}),
+}
+# Extra caveat per column, shown on every table that includes it.
+AA_NOTES = {
+    "GPT-6.3 Astra": "Artificial Analysis lists GPT-6.3 Astra (not the GPT-6 Astra our own runs used), so it is a different version from our measured model.",
+    "Gemini 4 Argon": "Google deprecated Gemini 4 Argon on 2026-12-15 and now routes it to Carbon; Artificial Analysis still lists it.",
 }
 AA_TIERS = {"low": "Low effort", "high": "High effort", "highest": "Highest effort listed"}
 # row label, area, how to read it from an AA row, how to print it
@@ -87,16 +96,26 @@ AA_ROWS = (
 )
 
 
+def _aa_effort(variant: dict) -> str:
+    """Effort label of one AA variant: the first word of its suffix ("Max, Default Fallback" -> "max")."""
+    return str(variant.get("suffix") or "").split(",")[0].strip().lower()
+
+
 def parse_artificial_analysis(page: str) -> dict[str, dict]:
-    """slug -> richest model object embedded in the leaderboard page (the page repeats some models as stubs)."""
+    """"<release slug>:<effort>" -> that variant's object from the leaderboard page. The page embeds its JSON escaped in
+    a string; the per-release stubs (slug and name only) carry no scores, the variant objects
+    ({"id":<uuid>,"release":{"slug","name"},"name","suffix","intelligenceIndex","scores",...}) do. Duplicates keep the fuller one."""
     text = page.replace('\\"', '"').replace("\\\\", "\\")
     dec, rows = json.JSONDecoder(), {}
-    for m in re.finditer(r'\{"slug":"([^"]+)","name":', text):
+    for m in re.finditer(r'\{"id":"[^"]+","release":\{"slug":', text):
         try:
             obj, _ = dec.raw_decode(text[m.start():])
         except ValueError:
             continue
-        k = obj["slug"]
+        slug, effort = (obj.get("release") or {}).get("slug"), _aa_effort(obj)
+        if not slug or not effort:
+            continue
+        k = f"{slug}:{effort}"
         if k not in rows or len(json.dumps(obj)) > len(json.dumps(rows[k])):
             rows[k] = obj
     return rows
@@ -107,7 +126,8 @@ def aa_claims(rows: dict[str, dict], today: date) -> list[dict]:
     tier is left out of that table rather than filled with a neighbour's number."""
     claims = []
     for tier, label in AA_TIERS.items():
-        present = {col: rows.get(slugs.get(tier, "")) for col, (_, slugs) in AA_MODELS.items()}
+        present = {col: rows.get(f"{slug}:{efforts[tier]}") if tier in efforts else None
+                   for col, (_, slug, efforts) in AA_MODELS.items()}
         present = {c: r for c, r in present.items() if r and r.get("intelligenceIndex") is not None}
         if len(present) < 2:
             continue
@@ -122,6 +142,7 @@ def aa_claims(rows: dict[str, dict], today: date) -> list[dict]:
             "date": today.isoformat(), "source": AA_URL, "effort": tier, "models": list(present),
             "model_ids": {c: AA_MODELS[c][0] for c in present}, "rows": out_rows,
             "caveats": ["Independent: Artificial Analysis runs these evaluations itself and names the variants (" + "; ".join(notes) + ").",
+                        *[AA_NOTES[c] for c in present if c in AA_NOTES],
                         "Effort labels are Artificial Analysis's. Our own run used low effort; compare only against the low-effort table."
                         if tier != "low" else "Our own run used low effort, so this is the table to compare against."]})
     return claims

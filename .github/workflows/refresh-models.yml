@@ -3,7 +3,8 @@ name: Refresh model releases
 # Re-reads the vendors' own model pages once a day and, when something changed, commits docs/data/models.json and
 # the regenerated docs/models.html, then starts the site deploy. Anthropic's rows are rewritten from its model pages;
 # OpenAI and Google pages are watched and any new model ID is listed on the page as "not yet reviewed". A vendor
-# page that cannot be read fails this job (exit 3) instead of quietly leaving old data. See scripts/refresh_models.py.
+# page that cannot be read (exit 3) is warned about in the step summary, does not block committing whatever was read
+# fine, and fails the job at the very end (last step) instead of quietly leaving old data. See scripts/refresh_models.py.
 # The same job re-reads Epoch AI's benchmark data and OpenRouter's prices into docs/data/evidence.json and regenerates
 # docs/intel.html (scripts/refresh_evidence.py).
 
@@ -32,9 +33,17 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -r requirements-lock.txt
+      # `shell: bash` runs with -eo pipefail, so `| tee` no longer masks the script's exit code (3 = a source could not
+      # be read). continue-on-error keeps the job going so good data is still committed; the final step fails the job.
       - name: Refresh from vendor pages
+        id: models
+        continue-on-error: true
+        shell: bash
         run: python scripts/refresh_models.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Refresh independent evidence and prices
+        id: evidence
+        continue-on-error: true
+        shell: bash
         run: python scripts/refresh_evidence.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit and deploy if changed
         env:
@@ -50,3 +59,16 @@ jobs:
           git commit -m "Refresh model releases and independent evidence"
           git push origin HEAD:main
           gh workflow run deploy-site.yml --ref main
+      - name: Fail the job if a source could not be read
+        if: always() && (steps.models.outcome == 'failure' || steps.evidence.outcome == 'failure')
+        shell: bash
+        env:
+          MODELS: ${{ steps.models.outcome }}
+          EVIDENCE: ${{ steps.evidence.outcome }}
+        run: |
+          {
+            echo "## :warning: A source could not be read"
+            echo "Refresh models: $MODELS. Refresh evidence: $EVIDENCE. Rows that could be read were still committed; the unreadable source keeps its previous data. See the step logs above."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::A source could not be read (models: $MODELS, evidence: $EVIDENCE)"
+          exit 1

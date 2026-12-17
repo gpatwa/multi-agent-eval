@@ -2,8 +2,10 @@
 import copy
 import json
 import pathlib
+from datetime import date
 
 import pytest
+import yaml
 
 from eval_agents import models_page as mp
 from eval_agents import refresh_models as rm
@@ -160,19 +162,85 @@ def test_model_ids_must_name_models_in_the_table():
         mp.validate(bad)
 
 
-AA_PAGE = ('{"slug":"m-low","name":"M (Low)","intelligenceIndex":40.0,"scores":{"automationbench-aa":0.5,"aa-briefcase":1200.4}},'
-           '{"slug":"m-low","name":"M (Low)"},{"slug":"n-low","name":"N (Low)","intelligenceIndex":45.0,"scores":{"automationbench-aa":0.6}}')
+def _variant(slug, name, suffix, ii, scores=None):
+    return {"id": "0121d27b-5b8a-4901-8684-80589cc6d40d", "release": {"slug": slug, "name": name}, "name": f"{name} ({suffix})",
+            "suffix": suffix, "intelligenceIndex": ii, "scores": scores or {}}
 
 
-def test_artificial_analysis_parser_keeps_the_fuller_duplicate_and_tiers_leave_gaps_not_guesses(monkeypatch):
-    from datetime import date
-    page = AA_PAGE.replace('"', '\\"')  # the page embeds its JSON escaped inside a string
+def _aa_page(*variants, stubs=()):
+    """The page embeds its JSON escaped inside a string; the per-release stubs carry only slug and name."""
+    stub = "".join(f'{{"slug":"{s}","name":"{s}"}},' for s in stubs)
+    return (stub + ",".join(json.dumps(v, separators=(",", ":")) for v in variants)).replace('"', '\\"')
+
+
+def test_artificial_analysis_parser_reads_variants_and_ignores_bare_stubs():
+    page = _aa_page(
+        _variant("m", "M", "Max, Default Fallback", 59.1, {"automationbench-aa": 0.5}),
+        _variant("m", "M", "Low", 34.7),
+        _variant("m", "M", "Low", 34.7, {"aa-briefcase": 1200.4}),  # duplicate: the fuller one wins
+        stubs=("m", "n"))
     rows = rm.parse_artificial_analysis(page)
-    assert rows["m-low"]["intelligenceIndex"] == 40.0
-    monkeypatch.setattr(rm, "AA_MODELS", {"M": ("id-m", {"low": "m-low"}), "N": ("id-n", {"low": "n-low"}), "O": ("id-o", {"low": "o-low"})})
-    (claim,) = rm.aa_claims(rows, date(2026, 11, 10))
-    assert claim["kind"] == "independent" and claim["models"] == ["M", "N"] and claim["effort"] == "low"
+    assert set(rows) == {"m:max", "m:low"}  # stubs carry no data and make no rows
+    assert rows["m:max"]["intelligenceIndex"] == 59.1 and rows["m:low"]["scores"] == {"aa-briefcase": 1200.4}
+
+
+def test_artificial_analysis_tiers_use_the_named_variant_and_leave_gaps_not_guesses(monkeypatch):
+    page = _aa_page(
+        _variant("m", "M", "Low", 40.0, {"automationbench-aa": 0.5, "aa-briefcase": 1200.4}),
+        _variant("m", "M", "Max", 50.0, {"automationbench-aa": 0.7}),
+        _variant("n", "N", "Low", 45.0, {"automationbench-aa": 0.6}),
+        _variant("n", "N", "High", None),  # no index: not usable
+        _variant("o", "O", "High", 30.0))
+    rows = rm.parse_artificial_analysis(page)
+    monkeypatch.setattr(rm, "AA_NOTES", {"N": "N note"})
+    monkeypatch.setattr(rm, "AA_MODELS", {"M": ("id-m", "m", {"low": "low", "highest": "max"}),
+                                          "N": ("id-n", "n", {"low": "low", "high": "high", "highest": "max"}),
+                                          "O": ("id-o", "o", {"low": "low", "high": "high"})})
+    claims = rm.aa_claims(rows, date(2026, 11, 10))
+    assert [c["effort"] for c in claims] == ["low"]  # high: only O has an index; highest: only M has one
+    (claim,) = claims
+    assert claim["kind"] == "independent" and claim["models"] == ["M", "N"]
+    assert claim["model_ids"] == {"M": "id-m", "N": "id-n"} and "N note" in claim["caveats"]
     assert {r["benchmark"] for r in claim["rows"]} == {"Intelligence Index", "AutomationBench-AA"}  # a row needs 2 models
+    assert any("M (Low)" in c for c in claim["caveats"])  # the exact variant is named
+
+
+def test_default_models_cover_astra_6_3_and_carbon_with_effort_labels_and_notes():
+    assert {"Opus 5.5", "GPT-6.3 Astra", "Gemini 4 Carbon"} <= set(rm.AA_MODELS) and "GPT-6 Astra" not in rm.AA_MODELS
+    assert rm.AA_MODELS["GPT-6.3 Astra"][1] == "gpt-6-3-astra"
+    assert set(rm.AA_NOTES) <= set(rm.AA_MODELS)
+    page = _aa_page(*(_variant(slug, col, eff.title(), 40.0 + i, {"automationbench-aa": 0.5})
+                      for i, (col, (_, slug, effs)) in enumerate(rm.AA_MODELS.items()) for eff in set(effs.values())))
+    claims = rm.aa_claims(rm.parse_artificial_analysis(page), date(2026, 12, 16))
+    assert [c["effort"] for c in claims] == ["low", "high", "highest"]
+    assert all("Gemini 4 Argon" in c["models"] for c in claims[1:]) and "Gemini 4 Argon" not in claims[0]["models"]
+
+
+def test_refresh_reports_a_problem_when_artificial_analysis_has_only_stubs():
+    models_json = json.loads((ROOT / "docs" / "data" / "models.json").read_text())
+    stubs = '{"slug":"claude-opus-5-5","name":"Claude Opus 5.5"}'.replace('"', '\\"')
+    out, report = rm.refresh(models_json, date(2026, 12, 16), get=lambda url: stubs if url == rm.AA_URL else "")
+    assert "artificial analysis: no readable rows for our models" in report["problems"]
+    assert [c for c in out["claims"] if c.get("kind") == "independent"] == [c for c in models_json["claims"] if c.get("kind") == "independent"]
+
+
+WORKFLOW = ROOT / ".github" / "workflows" / "refresh-models.yml"
+
+
+def test_refresh_workflow_cannot_mask_exit_3_and_fails_only_at_the_end():
+    steps = yaml.safe_load(WORKFLOW.read_text())["jobs"]["refresh"]["steps"]
+    by_id = {s["id"]: s for s in steps if "id" in s}
+    for sid in ("models", "evidence"):
+        s = by_id[sid]
+        assert "| tee" in s["run"] and s["shell"] == "bash"  # explicit bash = -eo pipefail, so tee cannot swallow exit 3
+        assert s["continue-on-error"] is True  # the commit step still runs with the good data
+    names = [s.get("name", "") for s in steps]
+    assert names.index("Commit and deploy if changed") < names.index("Fail the job if a source could not be read") == len(steps) - 1
+    last = steps[-1]
+    assert "always()" in last["if"] and "steps.models.outcome" in last["if"] and "steps.evidence.outcome" in last["if"]
+    assert "GITHUB_STEP_SUMMARY" in last["run"] and last["run"].rstrip().endswith("exit 1")
+    commit = next(s for s in steps if s.get("name") == "Commit and deploy if changed")
+    assert "if" not in commit  # default success() is enough because the refresh steps are continue-on-error
 
 
 def test_not_included_sources_are_listed_with_their_reason():
