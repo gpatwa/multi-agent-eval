@@ -6,4 +6,7 @@
   <url>
     <loc>https://eval.aveto.dev/models</loc>
   </url>
+  <url>
+    <loc>https://eval.aveto.dev/intel</loc>
+  </url>
 </urlset>

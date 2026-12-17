@@ -4,8 +4,24 @@
     {
       "name": "webapp",
       "runtimeExecutable": ".venv/bin/uvicorn",
-      "runtimeArgs": ["webapp.server:app", "--port", "8321"],
+      "runtimeArgs": [
+        "webapp.server:app",
+        "--port",
+        "8321"
+      ],
       "port": 8321
+    },
+    {
+      "name": "docs",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8402",
+        "--directory",
+        "docs"
+      ],
+      "port": 8402
     }
   ]
 }

@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A curated read of independent benchmark results for current Claude, GPT, Gemini and other models, reduced to a pick per job with price, caveats and where our own tests agree or differ.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#171B22">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://eval.aveto.dev/intel">
+<meta property="og:url" content="https://eval.aveto.dev/intel">
+<meta property="og:image" content="https://eval.aveto.dev/og-image.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Model Intelligence: which model for which job | The Model Ledger">
+<meta property="og:description" content="A curated read of independent benchmark results for current Claude, GPT, Gemini and other models, reduced to a pick per job with price, caveats and where our own tests agree or differ.">
+<meta name="twitter:card" content="summary_large_image">
+<title>Model Intelligence: which model for which job | The Model Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Instrument panel: dark-first. Amber is the one accent; green/red are status only. */
+  :root{
+    --ink:#E9ECF1;
+    --surface:#0C0E12;
+    --surface-raised:#14181F;
+    --line:#232833;
+    --slate:#8D95A3;
+    --brass:#F2B84B;
+    --brass-strong:#FFD07A;
+    --brass-tint:#2B2412;
+    --on-brass:#1A1204;
+    --good:#6FD39A;
+    --critical:#F08A78;
+    --chart-a:#F2B84B;
+    --chart-b:#6EA8FF;
+    --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 10px 28px -14px rgba(0,0,0,0.6);
+    color-scheme: dark;
+  }
+  :root[data-theme="light"]{
+    --ink:#12151B; --surface:#F5F6F8; --surface-raised:#FFFFFF; --line:#DADDE3; --slate:#5B6270;
+    --brass:#9A6A00; --brass-strong:#7A5200; --brass-tint:#FBEFD0; --on-brass:#FFFFFF;
+    --good:#1F7A4D; --critical:#B23B28; --chart-a:#B27800; --chart-b:#2A5BD7;
+    --shadow: 0 1px 2px rgba(18,21,27,0.06), 0 8px 24px -12px rgba(18,21,27,0.18);
+    color-scheme: light;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background:var(--surface);
+    color:var(--ink);
+    font-family:"Geist", ui-sans-serif, system-ui, sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:"Geist", ui-sans-serif, system-ui, sans-serif;
+    font-weight:600;
+    letter-spacing:-0.03em;
+    line-height:1.12;
+    text-wrap:balance;
+    margin:0;
+    color:var(--ink);
+  }
+  p{margin:0;}
+  a{color:inherit;}
+  .mono{font-family:"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;}
+  .tab-nums{font-variant-numeric:tabular-nums;}
+
+  .eyebrow{
+    font-family:"Geist Mono", monospace;
+    font-size:12px;
+    letter-spacing:0.11em;
+    text-transform:uppercase;
+    color:var(--brass);
+    font-weight:500;
+  }
+
+  .wrap{max-width:920px; margin:0 auto; padding:0 28px;}
+  .wrap-wide{max-width:1080px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- header ---------- */
+  header{
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1080px; margin:0 auto; padding:18px 28px;
+    display:flex; align-items:center; justify-content:space-between; gap:24px;
+  }
+  .wordmark{
+    display:flex; align-items:baseline; gap:8px;
+    font-family:"Geist", sans-serif; font-weight:700; font-size:19px;
+    letter-spacing:-0.01em;
+    text-decoration:none;
+  }
+  .wordmark .dot{color:var(--brass);}
+  nav.links{display:flex; gap:26px; align-items:center;}
+  nav.links a{
+    font-size:13.5px; text-decoration:none; color:var(--slate);
+    border-bottom:1px solid transparent;
+  }
+  nav.links a:hover{color:var(--ink); border-bottom-color:var(--brass);}
+  nav.links a:focus-visible, .btn:focus-visible{outline:2px solid var(--brass); outline-offset:3px;}
+  @media (max-width:1000px){ nav.links{display:none;} }
+
+  .btn{
+    font-family:"Geist Mono", monospace; font-size:13px; font-weight:500;
+    text-decoration:none; padding:9px 16px; border-radius:3px;
+    display:inline-flex; align-items:center; gap:8px; white-space:nowrap;
+  }
+  .btn-primary{background:var(--brass); color:var(--on-brass);}
+  .btn-primary:hover{background:var(--brass-strong);}
+  .btn-ghost{border:1px solid var(--line); color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--brass);}
+
+  /* ---------- hero ---------- */
+  .hero{padding:76px 0 56px;}
+  .hero h1{font-size:clamp(34px, 4.6vw, 52px); max-width:22ch;}
+  .hero .lede{
+    margin-top:18px; max-width:68ch; font-size:18px; color:var(--slate); line-height:1.6;
+  }
+  .hero .ctas{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+
+  @keyframes pl-pop{
+    0%{opacity:0; transform:scale(0.85);}
+    70%{opacity:1;}
+    100%{opacity:1; transform:scale(1);}
+  }
+
+
+  /* ---------- hero scoreboard ---------- */
+  .hero{padding:52px 0 40px;}
+  .scoreboard-wrap{margin-top:30px;}
+  .verdict{font-size:19px; line-height:1.5; max-width:62ch; color:var(--slate);}
+  .verdict b{color:var(--ink); font-family:"Geist Mono",monospace; font-weight:600; font-size:0.92em;}
+  .sb-scroll{margin-top:18px; border:1px solid var(--line); border-radius:12px; background:var(--surface-raised); box-shadow:var(--shadow); overflow-x:auto;}
+  .scoreboard{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums;}
+  .scoreboard th, .scoreboard td{padding:14px 16px; text-align:left; vertical-align:middle; border-bottom:1px solid var(--line);}
+  .scoreboard tbody tr:last-child > *{border-bottom:none;}
+  .scoreboard thead th{font-family:"Geist Mono",monospace; font-size:11px; font-weight:500; letter-spacing:0.07em; text-transform:uppercase; color:var(--slate); white-space:nowrap;}
+  .scoreboard .rank{display:inline-grid; place-items:center; width:34px; height:34px; border-radius:8px; background:var(--brass-tint); color:var(--brass-strong); font-family:"Geist Mono",monospace; font-weight:600; font-size:16px;}
+  .scoreboard tbody tr:first-child .rank{background:var(--brass); color:var(--on-brass);}
+  .scoreboard tr.flagged .rank{background:var(--line); color:var(--slate);}
+  .scoreboard .mdl{display:grid; gap:1px; min-width:190px;}
+  .scoreboard .mdl .vendor{font-size:12px; color:var(--brass-strong);}
+  .scoreboard .mdl b{font-size:16px; font-weight:600; overflow-wrap:anywhere;}
+  .scoreboard .mdl .via{font-size:12px; color:var(--slate);}
+  .scoreboard .cmp{display:grid; grid-template-columns:minmax(80px,140px) auto; gap:10px; align-items:center;}
+  .scoreboard .tr{display:block; height:10px; background:var(--line); border-radius:3px; overflow:hidden;}
+  .scoreboard .tr i{display:block; height:100%; background:var(--brass); border-radius:3px; width:var(--w,0%);}
+  .scoreboard tr.flagged .tr i{background:var(--slate);}
+  .scoreboard .num{font-family:"Geist Mono",monospace; font-size:15px; white-space:nowrap;}
+  .scoreboard small{color:var(--slate); font-size:11px;}
+  .sb-meta{margin-top:10px; font-size:13px; color:var(--slate); max-width:90ch;}
+  .sb-meta b{color:var(--ink); font-weight:500;}
+  .sb-pending{margin-top:20px; padding:18px 20px; border:1px dashed var(--line); border-radius:10px; color:var(--slate);}
+  .hero .ctas{margin-top:26px;}
+  .pill{display:inline-block; padding:2px 9px; border-radius:99px; font-family:"Geist Mono",monospace; font-size:12px; font-weight:500; background:var(--brass-tint); color:var(--brass-strong);}
+  .pill.ok{background:color-mix(in srgb,var(--good) 18%,transparent); color:var(--good);}
+  .pill.bad{background:color-mix(in srgb,var(--critical) 18%,transparent); color:var(--critical);}
+  @media (max-width:760px){
+    .scoreboard thead{display:none;}
+    .scoreboard, .scoreboard tbody{display:block;}
+    .scoreboard tbody tr{display:grid; grid-template-columns:repeat(4,1fr); gap:10px 12px; padding:16px; border-bottom:1px solid var(--line); align-items:start;}
+    .scoreboard tbody tr:last-child{border-bottom:none;}
+    .scoreboard th, .scoreboard td{border:none; padding:0;}
+    .scoreboard tbody tr > th[scope=row]{grid-column:1; grid-row:1;}
+    .scoreboard td.model{grid-column:2 / -1; grid-row:1;}
+    .scoreboard .mdl{min-width:0;}
+    .scoreboard td.comp{grid-column:1 / -1;}
+    .scoreboard .cmp{grid-template-columns:1fr auto;}
+    .scoreboard td[data-label="Quality"], .scoreboard td[data-label="Guardrail"]{grid-column:1 / 3;}
+    .scoreboard td[data-label="Median latency"], .scoreboard td[data-label="Best topics"]{grid-column:3 / 5;}
+    .scoreboard td[data-label]::before{content:attr(data-label); display:block; font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:0.07em; text-transform:uppercase; color:var(--slate); margin-bottom:2px;}
+    .scoreboard td.model::before{display:none;}
+  }
+  @media (max-width:520px){ .wordmark{white-space:nowrap; font-size:17px;} .nav-inner{padding-inline:16px; gap:12px;} .wrap,.wrap-wide{padding-inline:16px;} .btn{padding:8px 12px;} .verdict{font-size:17px;} }
+
+  /* ---------- per-topic table, history, sources ---------- */
+  .topic-table{overflow-x:auto; margin-top:10px;}
+  .topic-table table{width:100%; border-collapse:collapse; font-family:"Geist Mono",monospace; font-size:13px; font-variant-numeric:tabular-nums;}
+  .topic-table th, .topic-table td{padding:8px 12px; text-align:right; border-bottom:1px solid var(--line);}
+  .topic-table thead th{font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--slate); font-weight:500;}
+  .topic-table th:first-child, .topic-table td:first-child{text-align:left;}
+  .topic-table tbody th{font-weight:500; text-transform:capitalize;}
+  .topic-table td.best{color:var(--brass-strong); font-weight:600;}
+  .history-table td.mod{color:var(--slate); text-align:left; white-space:nowrap;}
+  .history-table td, .history-table th{text-align:left; vertical-align:top;}
+  .chg{display:inline-block; margin:0 6px 4px 0; padding:1px 8px; border-radius:99px; background:var(--brass-tint); color:var(--brass-strong); font-size:12px;}
+  .chg.bad{background:color-mix(in srgb,var(--critical) 18%,transparent); color:var(--critical);}
+  .src-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px;}
+  .src-group{padding:16px 18px; border:1px solid var(--line); border-radius:10px; background:var(--surface-raised); min-width:0;}
+  .src-group h3{font-size:15px; font-weight:600; display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px;}
+  .src-group ul{list-style:none; margin:0; padding:0; display:grid; gap:6px; font-size:14px;}
+  .src-group a{color:var(--brass-strong); text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px; overflow-wrap:anywhere;}
+  .src-group a:hover{text-decoration-color:var(--brass);}
+
+  /* ---------- read-out: findings and limits ---------- */
+  .readout{display:grid; grid-template-columns:1.2fr 1fr; gap:12px;}
+  @media (max-width:860px){ .readout{grid-template-columns:1fr;} }
+  .ro-col{padding:20px 22px; border:1px solid var(--line); border-radius:12px; background:var(--surface-raised); min-width:0;}
+  .ro-col.limits{border-style:dashed; background:transparent;}
+  .ro-col h3{font-family:"Geist Mono",monospace; font-size:12px; font-weight:500; letter-spacing:0.07em; text-transform:uppercase; color:var(--slate); margin-bottom:12px;}
+  .ro-col ul{list-style:none; margin:0; padding:0; display:grid; gap:12px; font-size:15px; line-height:1.5;}
+  .ro-col li{padding-left:16px; position:relative;}
+  .ro-col li::before{content:""; position:absolute; left:0; top:0.62em; width:6px; height:6px; border-radius:2px; background:var(--brass);}
+  .ro-col.limits li::before{background:var(--slate);}
+  .ro-col.limits ul{color:var(--slate); font-size:14px;}
+
+  /* ---------- walkthrough: one real ticket, three real replies ---------- */
+  .ticket-card{
+    border-left:3px solid var(--brass); background:var(--surface-raised);
+    border-radius:4px; box-shadow:var(--shadow); padding:20px 24px; margin-bottom:20px;
+  }
+  .ticket-meta{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 16px;
+    margin-bottom:10px; font-family:"Geist Mono",monospace; font-size:11.5px; color:var(--slate);
+  }
+  .ticket-meta .gold{color:var(--ink);}
+  .ticket-body{font-size:15px; color:var(--ink); line-height:1.6; max-width:66ch;}
+
+  .case-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media (max-width:860px){ .case-grid{grid-template-columns:1fr;} }
+
+  .case-card{
+    background:var(--surface-raised); border:1px solid var(--line); border-radius:4px;
+    box-shadow:var(--shadow); padding:20px; display:flex; flex-direction:column; gap:13px;
+  }
+  .case-head{display:flex; justify-content:space-between; align-items:baseline;}
+  .case-model{font-family:"Geist Mono",monospace; font-weight:600; font-size:15px; color:var(--ink);}
+  .case-overall{font-family:"Geist Mono",monospace; font-size:22px; font-weight:500; color:var(--ink);}
+
+  .case-route{
+    font-family:"Geist Mono",monospace; font-size:11.5px; width:fit-content;
+  }
+  .case-route.match{color:var(--good);}
+  .case-route.mismatch{color:var(--critical);}
+
+  .case-reply{
+    margin:0; font-size:13px; color:var(--slate); line-height:1.6;
+    border-left:2px solid var(--line); padding-left:12px;
+  }
+
+  .case-dims{display:grid; gap:6px;}
+  .dim-row{display:grid; grid-template-columns:74px 1fr 16px; align-items:center; gap:8px;}
+  .dim-label{
+    font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:0.03em;
+    text-transform:uppercase; color:var(--slate);
+  }
+  .dim-bar{height:6px; background:var(--line); border-radius:3px; overflow:hidden;}
+  .dim-bar i{display:block; height:100%; background:var(--brass); border-radius:3px; width:var(--w, 100%);}
+  .dim-val{font-family:"Geist Mono",monospace; font-size:11px; color:var(--ink); text-align:right;}
+
+  .case-rationale{margin:0; font-size:12px; color:var(--slate); line-height:1.55;}
+  .case-rationale::before, .case-rationale::after{content:'"';}
+
+  .reveal.reveal-init .dim-bar i{width:0;}
+  .reveal.reveal-init.is-visible .dim-bar i{width:var(--w); transition:width 0.7s cubic-bezier(.2,.8,.2,1) 0.15s;}
+  .case-grid .case-card:nth-child(2){transition-delay:0.08s;}
+  .case-grid .case-card:nth-child(3){transition-delay:0.16s;}
+
+  .trust-line{margin-top:20px; font-size:14px; color:var(--slate);}
+  .trust-line b{color:var(--ink); font-weight:600;}
+
+
+
+  /* ---------- section scaffolding ---------- */
+  section{padding:64px 0;}
+  section + section{border-top:1px solid var(--line);}
+  .sec-head{margin-bottom:36px; max-width:62ch;}
+  .sec-head h2{font-size:clamp(24px,3vw,32px); margin-top:10px;}
+  .sec-head .dek{margin-top:12px; color:var(--slate); font-size:15.5px;}
+
+  /* ---------- problem grid ---------- */
+  .problem-grid{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden;}
+  @media (max-width:680px){ .problem-grid{grid-template-columns:1fr;} }
+  .problem-card{background:var(--surface-raised); padding:26px 28px;}
+  .problem-card q{
+    display:block; font-family:"Geist", sans-serif; font-weight:600;
+    letter-spacing:-0.01em;
+    font-size:19px; color:var(--ink); quotes:none; margin-bottom:10px; line-height:1.3;
+  }
+  .problem-card p{font-size:14.5px; color:var(--slate);}
+
+  /* ---------- use cases ---------- */
+  .usecase{
+    display:grid; grid-template-columns:220px 1fr; gap:28px;
+    padding:26px 0; border-top:1px solid var(--line);
+  }
+  .usecase:first-of-type{border-top:none;}
+  @media (max-width:680px){ .usecase{grid-template-columns:1fr; gap:8px;} }
+  .usecase h3{font-size:18px; font-weight:600;}
+  .usecase .mech{font-size:14.5px; color:var(--slate);}
+  .usecase .mech .flag{
+    display:inline-block; margin-top:9px; font-family:"Geist Mono",monospace;
+    font-size:11.5px; color:var(--brass-strong); background:var(--brass-tint);
+    padding:2px 7px; border-radius:2px; letter-spacing:0.02em;
+  }
+
+  /* ---------- proof / scorecard chart ---------- */
+  .proof-note{font-size:14.5px; color:var(--slate); max-width:66ch; margin-bottom:32px;}
+  .proof-note b{color:var(--ink);}
+  .dot-good{color:var(--good); font-weight:600;}
+  .dot-warn{color:var(--critical); font-weight:600;}
+
+  .chart-card{
+    border:1px solid var(--line); border-radius:4px; background:var(--surface-raised);
+    box-shadow:var(--shadow); padding:22px 24px 16px;
+  }
+  .chart-legend{display:flex; gap:22px; margin-bottom:6px; flex-wrap:wrap;}
+  .chart-legend .sw{display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--slate);}
+  .chart-legend .sw i{width:10px; height:10px; border-radius:2px; display:inline-block;}
+  .chart-legend .sw.a i{background:var(--chart-a);}
+  .chart-legend .sw.b i{background:var(--chart-b);}
+  .bar-chart{overflow-x:auto;}
+  .bar-chart svg{width:100%; height:auto; min-width:560px; display:block;}
+  .bc-grid{stroke:var(--line); stroke-width:1;}
+  .bc-tick{font-family:"Geist Mono",monospace; font-size:10.5px; fill:var(--slate);}
+  .bc-name{font-family:"Geist", sans-serif; font-size:13.5px; font-weight:600; fill:var(--ink);}
+  .bc-model{font-family:"Geist Mono",monospace; font-size:10px; fill:var(--slate);}
+  .bc-value{font-family:"Geist Mono",monospace; font-size:11px; fill:var(--ink);}
+  .bc-value-in{fill:#1A1204; font-weight:600;}
+  .stamp .label b .rho{text-transform:none;}
+  .bc-bar-a{fill:var(--chart-a); transform-box:fill-box; transform-origin:left center;}
+  .bc-bar-b{fill:var(--chart-b); transform-box:fill-box; transform-origin:left center;}
+  .quality-note{margin-top:16px; font-size:13px; color:var(--slate);}
+  .quality-note b{color:var(--ink);}
+
+  @media (prefers-reduced-motion:no-preference){
+    .bc-anim .bc-bar-a, .bc-anim .bc-bar-b{transform:scaleX(0); animation:bc-grow 0.6s cubic-bezier(.2,.8,.2,1) forwards;}
+    .bc-anim .bc-value{opacity:0; animation:pl-pop 0.3s ease-out forwards;}
+    .bc-anim .bc-g1 .bc-bar-a{animation-delay:0.05s;} .bc-anim .bc-g1 .bc-bar-b{animation-delay:0.15s;}
+    .bc-anim .bc-g2 .bc-bar-a{animation-delay:0.25s;} .bc-anim .bc-g2 .bc-bar-b{animation-delay:0.35s;}
+    .bc-anim .bc-g3 .bc-bar-a{animation-delay:0.45s;} .bc-anim .bc-g3 .bc-bar-b{animation-delay:0.55s;}
+    .bc-anim .bc-g1 .bc-value-a{animation-delay:0.55s;} .bc-anim .bc-g1 .bc-value-b{animation-delay:0.65s;}
+    .bc-anim .bc-g2 .bc-value-a{animation-delay:0.75s;} .bc-anim .bc-g2 .bc-value-b{animation-delay:0.85s;}
+    .bc-anim .bc-g3 .bc-value-a{animation-delay:0.95s;} .bc-anim .bc-g3 .bc-value-b{animation-delay:1.05s;}
+    @keyframes bc-grow{to{transform:scaleX(1);}}
+  }
+
+  .verdict-row{
+    display:flex; gap:28px; flex-wrap:wrap; margin-top:22px; align-items:center;
+  }
+  .stamp{display:flex; align-items:center; gap:12px;}
+  .stamp svg{flex:none;}
+  .stamp .label{font-size:13.5px; color:var(--slate); max-width:30ch;}
+  .stamp .label b{color:var(--ink); display:block; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:0.04em; text-transform:uppercase; margin-bottom:2px;}
+
+  /* ---------- method ---------- */
+  .method-list{display:grid; gap:0;}
+  .method-item{
+    display:grid; grid-template-columns:34px 1fr; gap:16px;
+    padding:20px 0; border-top:1px solid var(--line);
+  }
+  .method-item:first-child{border-top:none;}
+  .method-item .mk{color:var(--brass); font-family:"Geist Mono", monospace; font-size:15px; font-weight:500;}
+  .method-item h3{font-size:16.5px; font-weight:600; margin-bottom:6px;}
+  .method-item p{font-size:14.5px; color:var(--slate);}
+
+  /* ---------- coverage ---------- */
+  .roster{display:grid; gap:18px;}
+  .roster-row{display:grid; grid-template-columns:150px 1fr; gap:18px; align-items:baseline; padding:14px 0; border-top:1px solid var(--line);}
+  .roster-row:first-child{border-top:none;}
+  @media (max-width:680px){ .roster-row{grid-template-columns:1fr; gap:6px;} }
+  .roster-row .cat{font-family:"Geist Mono",monospace; font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--slate);}
+  .roster-row .vendors{font-size:14.5px;}
+  .roster-row .vendors .sep{color:var(--line); margin:0 8px;}
+  .fact{margin-top:26px; font-size:14px; color:var(--slate); border-left:2px solid var(--brass); padding-left:14px;}
+
+  /* ---------- CTA band ---------- */
+  .cta-band{background:var(--surface-raised); color:var(--ink); border-top:1px solid var(--line);}
+  .cta-band .wrap{padding:56px 28px; display:flex; justify-content:space-between; align-items:center; gap:32px; flex-wrap:wrap;}
+  .cta-band h2{color:var(--ink); font-size:clamp(24px,3vw,30px); max-width:20ch;}
+  .cta-band .cmd{
+    font-family:"Geist Mono",monospace; font-size:13px; background:rgba(128,128,128,0.14);
+    border:1px solid rgba(128,128,128,0.30); border-radius:4px; padding:16px 18px;
+    color:var(--ink); opacity:0.9; line-height:1.7; white-space:pre; overflow-x:auto; max-width:100%;
+  }
+  .cta-band-inner{display:flex; flex-direction:column; gap:18px; max-width:520px;}
+  .cta-band .btn-primary{background:var(--brass); color:var(--on-brass);}
+  .cta-band .btn-primary:hover{background:var(--brass-strong); color:var(--on-brass);}
+
+  /* ---------- footer ---------- */
+  footer{padding:34px 0 48px;}
+  footer .fine{font-size:12.5px; color:var(--slate); max-width:70ch; line-height:1.7;}
+  footer .fine + .fine{margin-top:8px;}
+  footer a{text-decoration:underline; text-decoration-color:var(--line);}
+
+
+  /* ---------- tightened lower sections ---------- */
+  section{padding:48px 0;}
+  .sec-head{margin-bottom:24px;}
+  .problem-card{padding:20px 22px;}
+  .problem-card q{font-size:17px; margin-bottom:6px;}
+  .problem-card p{font-size:14px;}
+  .usecase-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  @media (max-width:680px){ .usecase-grid{grid-template-columns:1fr;} }
+  .usecase-grid .usecase{display:grid; grid-template-columns:1fr; gap:8px; align-content:start; padding:20px; border:1px solid var(--line); border-radius:10px; background:var(--surface-raised);}
+  .usecase-grid .usecase p{font-size:14px; color:var(--slate);}
+  .usecase-grid .usecase .flag{width:fit-content; font-family:"Geist Mono",monospace; font-size:11.5px; color:var(--brass-strong); background:var(--brass-tint); padding:2px 8px; border-radius:4px;}
+  .method-list{grid-template-columns:1fr 1fr; gap:12px;}
+  @media (max-width:680px){ .method-list{grid-template-columns:1fr;} }
+  .method-item, .method-item:first-child{border:1px solid var(--line); border-radius:10px; background:var(--surface-raised); padding:18px 20px; grid-template-columns:28px 1fr; gap:12px;}
+  .method-item p{font-size:14px;}
+  .roster-row{padding:10px 0;}
+  .fact{margin-top:16px;}
+  .cta-band .wrap{padding-block:40px;}
+
+  /* ---------- scroll-triggered reveal ---------- */
+  /* Default: fully visible. .reveal-init (hiding state) and .is-visible (the
+     reveal itself) are only ever added by JS, and only after confirming
+     IntersectionObserver exists and motion is not reduced — see the script
+     at the end of the page. A page with JS disabled, or that script failing
+     outright, never applies .reveal-init, so content stays visible always. */
+  .reveal.reveal-init{opacity:0; transform:translateY(16px);}
+  .reveal.reveal-init.is-visible{
+    opacity:1; transform:translateY(0);
+    transition:opacity 0.55s ease-out, transform 0.55s ease-out;
+  }
+  .problem-card.reveal:nth-child(2){transition-delay:0.07s;}
+  .problem-card.reveal:nth-child(3){transition-delay:0.14s;}
+  .problem-card.reveal:nth-child(4){transition-delay:0.21s;}
+  .usecase.reveal:nth-of-type(2){transition-delay:0.07s;}
+  .usecase.reveal:nth-of-type(3){transition-delay:0.14s;}
+  .usecase.reveal:nth-of-type(4){transition-delay:0.21s;}
+  .method-item.reveal:nth-child(2){transition-delay:0.07s;}
+  .method-item.reveal:nth-child(3){transition-delay:0.14s;}
+  .method-item.reveal:nth-child(4){transition-delay:0.21s;}
+  .roster-row.reveal:nth-child(2){transition-delay:0.06s;}
+  .roster-row.reveal:nth-child(3){transition-delay:0.12s;}
+  .roster-row.reveal:nth-child(4){transition-delay:0.18s;}
+  .roster-row.reveal:nth-child(5){transition-delay:0.24s;}
+  .verdict-row.reveal .stamp:nth-child(2){transition-delay:0.1s;}
+
+  @media (prefers-reduced-motion:no-preference){
+    .fade-up{animation:fadeUp 0.5s ease-out both;}
+    .fade-up:nth-child(2){animation-delay:0.05s;}
+    .fade-up:nth-child(3){animation-delay:0.10s;}
+    .fade-up:nth-child(4){animation-delay:0.15s;}
+    .fade-up:nth-child(5){animation-delay:0.20s;}
+    .fade-up:nth-child(6){animation-delay:0.25s;}
+    .fade-up:nth-child(7){animation-delay:0.30s;}
+    .fade-up:nth-child(8){animation-delay:0.35s;}
+    @keyframes fadeUp{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+  }
+
+  .models h3, .claim h3{font-size:17px; font-weight:600; margin:28px 0 10px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+  .models td, .models th{vertical-align:top; text-align:left;}
+  .models td:nth-child(5), .models th:nth-child(5){text-align:right;}
+  .models th[scope=row]{text-transform:none;}
+  .models code{font-family:"Geist Mono",monospace; font-size:12.5px; white-space:nowrap;}
+  .claim td, .claim th{vertical-align:top;}
+  .mnote{font-size:12px; color:var(--slate); font-family:"Geist",sans-serif; font-weight:400;}
+  .claim{margin-top:28px;} .claim .topic-table table th:not(:first-child){white-space:nowrap;}
+  .claim th[scope=row]{text-transform:none;}
+  .caveats{margin:10px 0 0; padding-left:18px; font-size:13.5px; color:var(--slate); display:grid; gap:4px;}
+  .page-top{padding-top:56px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a class="wordmark" href="/">The Model Ledger<span class="dot">.</span></a>
+    <nav class="links">
+      <a href="/#results">Results</a>
+      <a href="/#readout">Findings</a>
+      <a href="/#proof">Proof</a>
+      <a href="/#walkthrough">Walkthrough</a>
+      <a href="/#history">History</a>
+      <a href="/#method">Method</a>
+      <a href="/#sources">Sources</a>
+      <a href="/models">Models</a>
+      <a href="/intel" aria-current="page">Intelligence</a>
+    </nav>
+    <a class="btn btn-ghost" href="https://github.com/gpatwa/multi-agent-eval" target="_blank" rel="noopener">View on GitHub</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="wrap page-top"><div class="sec-head"><p class="eyebrow">Intelligence</p><h1>Which model for which job</h1><p class="dek">What independent evaluators measured, reduced to a pick per job, with price, the benchmarks that disagree, and where our own run supports or differs from it. Nothing is averaged across benchmarks, and every number links back to its source.</p></div><ul class="caveats"><li><strong>Software engineering:</strong> <code>claude-fable-5-2</code> leads: first on 4 of the 4 benchmarks it has a score on (6 in this job). Best value: <code>claude-sonnet-5-5</code> at $10 per million output tokens (4x cheaper), ranked 3 of 14.</li><li><strong>Agents and long-running work:</strong> <code>gemini-4-carbon</code> leads: first on 2 of the 4 benchmarks it has a score on (5 in this job). No model at under 40% of its price ranks close to it.</li><li><strong>Reasoning, maths and science:</strong> <code>gpt-6.2-astra</code> leads: first on 4 of the 8 benchmarks it has a score on (9 in this job). Best value: <code>gpt-6.1-sol</code> at $10 per million output tokens (4x cheaper), ranked 3 of 26.</li><li><strong>Factual accuracy:</strong> <code>claude-fable-5-2</code> leads: first on 1 of the 1 benchmarks it has a score on (1 in this job). No model at under 40% of its price ranks close to it. Only a few benchmarks back this, so treat it as a lead, not a verdict.</li></ul></section>
+  <section class="wrap-wide"><div class="sec-head reveal"><p class="eyebrow">The evidence</p><h2>Top models per job</h2><p class="dek">Rank is among the current-generation models with enough coverage. Each cell shows the score, then the model's rank on that benchmark and the setting that produced it.</p></div><div class="claim"><h3>Software engineering</h3><p class="dek">Coding assistants, code review, large refactors, building features from a spec.</p><div class="topic-table reveal"><table><thead><tr><th>Model</th><th>Mean rank</th><th>$/M in / out</th><th>FrontierSWE</th><th>FrontierCode</th><th>MirrorCode</th><th>CursorBench</th><th>WebDev Arena</th><th>SciCode</th></tr></thead><tbody><tr><th scope="row"><code>claude-fable-5-2</code></th><td>1.0<br><span class="mnote">4 of 6 scored</span></td><td>$8 / $40</td><td>0.699<br><span class="mnote">#1 · max</span></td><td><span class="mnote">no score</span></td><td>0.989<br><span class="mnote">#1 · max</span></td><td>0.613<br><span class="mnote">#1 · max</span></td><td><span class="mnote">no score</span></td><td>0.677<br><span class="mnote">#1 · max</span></td></tr><tr><th scope="row"><code>claude-opus-5-5</code></th><td>2.0<br><span class="mnote">6 of 6 scored</span></td><td>$4 / $20</td><td>0.623<br><span class="mnote">#3 · max</span></td><td>0.546<br><span class="mnote">#1 · medium</span></td><td>0.956<br><span class="mnote">#3 · max</span></td><td>0.581<br><span class="mnote">#2 · max</span></td><td>1820<br><span class="mnote">#1 · max</span></td><td>0.669<br><span class="mnote">#2 · max</span></td></tr><tr><th scope="row"><code>claude-sonnet-5-5</code></th><td>3.5<br><span class="mnote">6 of 6 scored</span></td><td>$2 / $10</td><td>0.619<br><span class="mnote">#4 · max</span></td><td>0.521<br><span class="mnote">#3 · xhigh</span></td><td>0.978<br><span class="mnote">#2 · max</span></td><td>0.544<br><span class="mnote">#4 · max</span></td><td>1786<br><span class="mnote">#3 · xhigh</span></td><td>0.61<br><span class="mnote">#5 · max</span></td></tr><tr><th scope="row"><code>claude-fable-5-1</code></th><td>4.2<br><span class="mnote">5 of 6 scored</span></td><td>$10 / $50</td><td>0.563<br><span class="mnote">#5 · max</span></td><td>0.509<br><span class="mnote">#4 · medium</span></td><td>0.933<br><span class="mnote">#4 · max</span></td><td><span class="mnote">no score</span></td><td>1758<br><span class="mnote">#5 · max</span></td><td>0.631<br><span class="mnote">#3 · max</span></td></tr><tr><th scope="row"><code>gpt-6-astra</code></th><td>4.8<br><span class="mnote">5 of 6 scored</span></td><td>$10 / $50</td><td>0.655<br><span class="mnote">#2 · max</span></td><td>0.533<br><span class="mnote">#2 · max</span></td><td>0.6<br><span class="mnote">#8 · max</span></td><td><span class="mnote">no score</span></td><td>1800<br><span class="mnote">#2 · max</span></td><td>0.565<br><span class="mnote">#10 · max</span></td></tr><tr><th scope="row"><code>gemini-4-argon</code></th><td>6.2<br><span class="mnote">6 of 6 scored</span></td><td>$4 / $20</td><td>0.55<br><span class="mnote">#6 · high</span></td><td>0.475<br><span class="mnote">#8 · medium</span></td><td>0.589<br><span class="mnote">#9 · high</span></td><td>0.565<br><span class="mnote">#3 · high</span></td><td>1680<br><span class="mnote">#7 · high</span></td><td>0.618<br><span class="mnote">#4 · high</span></td></tr><tr><th scope="row"><code>gpt-6.1-sol</code></th><td>6.8<br><span class="mnote">4 of 6 scored</span></td><td>$2 / $10</td><td><span class="mnote">no score</span></td><td>0.502<br><span class="mnote">#5 · medium</span></td><td>0.611<br><span class="mnote">#7 · max</span></td><td><span class="mnote">no score</span></td><td>1759<br><span class="mnote">#4 · max</span></td><td>0.558<br><span class="mnote">#11 · high</span></td></tr><tr><th scope="row"><code>grok-4.7</code></th><td>7.7<br><span class="mnote">6 of 6 scored</span></td><td>$2 / $6</td><td>0.295<br><span class="mnote">#8 · xhigh</span></td><td>0.476<br><span class="mnote">#7 · setting not stated</span></td><td>0.544<br><span class="mnote">#10 · xhigh</span></td><td>0.486<br><span class="mnote">#5 · xhigh</span></td><td>1638<br><span class="mnote">#9 · xhigh</span></td><td>0.578<br><span class="mnote">#7 · high</span></td></tr></tbody></table></div><p class="mnote">Not led by the overall leader: FrontierCode: <code>claude-opus-5-5</code>; WebDev Arena: <code>claude-opus-5-5</code>.</p></div><div class="claim"><h3>Agents and long-running work</h3><p class="dek">Agents that carry out multi-step tasks on their own: operations, back-office work, research assistants.</p><div class="topic-table reveal"><table><thead><tr><th>Model</th><th>Mean rank</th><th>$/M in / out</th><th>APEX-Agents</th><th>Vending-Bench 2</th><th>GDP.pdf</th><th>WeirdML v3</th><th>MazeBench</th></tr></thead><tbody><tr><th scope="row"><code>gemini-4-carbon</code></th><td>2.5<br><span class="mnote">4 of 5 scored</span></td><td>$4 / $20</td><td>0.842<br><span class="mnote">#1 · setting not stated</span></td><td>16484<br><span class="mnote">#2 · setting not stated</span></td><td>0.564<br><span class="mnote">#1 · high</span></td><td><span class="mnote">no score</span></td><td>0.16<br><span class="mnote">#6 · high</span></td></tr><tr><th scope="row"><code>gemini-4-neon</code></th><td>3.0<br><span class="mnote">4 of 5 scored</span></td><td>$3 / $15</td><td>0.829<br><span class="mnote">#2 · xhigh</span></td><td>16843<br><span class="mnote">#1 · setting not stated</span></td><td>0.534<br><span class="mnote">#5 · high</span></td><td><span class="mnote">no score</span></td><td>0.17<br><span class="mnote">#4 · xhigh</span></td></tr><tr><th scope="row"><code>claude-fable-5-2</code></th><td>4.6<br><span class="mnote">5 of 5 scored</span></td><td>$8 / $40</td><td>0.801<br><span class="mnote">#4 · setting not stated</span></td><td>9628<br><span class="mnote">#10 · setting not stated</span></td><td>0.518<br><span class="mnote">#7 · max</span></td><td>0.653<br><span class="mnote">#1 · xhigh</span></td><td>0.22<br><span class="mnote">#1 · max</span></td></tr><tr><th scope="row"><code>gemini-4-argon</code></th><td>5.2<br><span class="mnote">5 of 5 scored</span></td><td>$4 / $20</td><td>0.824<br><span class="mnote">#3 · setting not stated</span></td><td>13718<br><span class="mnote">#6 · setting not stated</span></td><td>0.536<br><span class="mnote">#4 · high</span></td><td>0.414<br><span class="mnote">#6 · high</span></td><td>0.14<br><span class="mnote">#7 · high</span></td></tr><tr><th scope="row"><code>gemini-4-hydrogen</code></th><td>6.0<br><span class="mnote">4 of 5 scored</span></td><td>$1.5 / $7.5</td><td>0.78<br><span class="mnote">#5 · setting not stated</span></td><td>14549<br><span class="mnote">#4 · setting not stated</span></td><td>0.542<br><span class="mnote">#3 · xhigh</span></td><td><span class="mnote">no score</span></td><td>0.02<br><span class="mnote">#12 · xhigh</span></td></tr><tr><th scope="row"><code>gpt-6-astra</code></th><td>6.6<br><span class="mnote">5 of 5 scored</span></td><td>$10 / $50</td><td>0.647<br><span class="mnote">#16 · setting not stated</span></td><td>15515<br><span class="mnote">#3 · setting not stated</span></td><td>0.504<br><span class="mnote">#10 · max</span></td><td>0.54<br><span class="mnote">#2 · xhigh</span></td><td>0.19<br><span class="mnote">#2 · max</span></td></tr><tr><th scope="row"><code>gpt-6.2-astra</code></th><td>8.0<br><span class="mnote">3 of 5 scored</span></td><td>$8 / $40</td><td>0.722<br><span class="mnote">#8 · max</span></td><td><span class="mnote">no score</span></td><td>0.492<br><span class="mnote">#12 · max</span></td><td><span class="mnote">no score</span></td><td>0.17<br><span class="mnote">#4 · max</span></td></tr><tr><th scope="row"><code>claude-sonnet-5-5</code></th><td>8.4<br><span class="mnote">5 of 5 scored</span></td><td>$2 / $10</td><td>0.755<br><span class="mnote">#6 · max</span></td><td>11165<br><span class="mnote">#8 · setting not stated</span></td><td>0.512<br><span class="mnote">#9 · max</span></td><td>0.37<br><span class="mnote">#8 · xhigh</span></td><td>0.04<br><span class="mnote">#11 · max</span></td></tr></tbody></table></div><p class="mnote">Not led by the overall leader: Vending-Bench 2: <code>gemini-4-neon</code>; WeirdML v3: <code>claude-fable-5-2</code>; MazeBench: <code>claude-fable-5-2</code>.</p></div><div class="claim"><h3>Reasoning, maths and science</h3><p class="dek">Analysis that has to be right: quantitative work, technical Q&amp;A, problems with no lookup.</p><div class="topic-table reveal"><table><thead><tr><th>Model</th><th>Mean rank</th><th>$/M in / out</th><th>GPQA Diamond</th><th>FrontierMath Tiers 1-3</th><th>FrontierMath Tier 4</th><th>OTIS Mock AIME</th><th>ProofBench</th><th>CritPt v2</th><th>ARC-AGI-2</th><th>SimpleBench</th><th>ALE-Bench</th></tr></thead><tbody><tr><th scope="row"><code>gpt-6.2-astra</code></th><td>3.1<br><span class="mnote">8 of 9 scored</span></td><td>$8 / $40</td><td>0.968<br><span class="mnote">#1 · max</span></td><td>0.926<br><span class="mnote">#4 · max</span></td><td>1<br><span class="mnote">#1 · max</span></td><td>1<br><span class="mnote">#1 · max</span></td><td><span class="mnote">no score</span></td><td>0.837<br><span class="mnote">#3 · max</span></td><td>0.958<br><span class="mnote">#1 · xhigh</span></td><td>0.792<br><span class="mnote">#12 · promax</span></td><td>3017<br><span class="mnote">#2 · max</span></td></tr><tr><th scope="row"><code>gpt-6-astra</code></th><td>3.8<br><span class="mnote">9 of 9 scored</span></td><td>$10 / $50</td><td>0.958<br><span class="mnote">#7 · max</span></td><td>0.937<br><span class="mnote">#2 · max</span></td><td>0.976<br><span class="mnote">#4 · high</span></td><td>1<br><span class="mnote">#1 · max</span></td><td>0.99<br><span class="mnote">#5 · setting not stated</span></td><td>0.84<br><span class="mnote">#2 · medium</span></td><td>0.95<br><span class="mnote">#2 · max</span></td><td>0.865<br><span class="mnote">#8 · promax</span></td><td>2951<br><span class="mnote">#3 · max</span></td></tr><tr><th scope="row"><code>gpt-6.1-sol</code></th><td>4.2<br><span class="mnote">9 of 9 scored</span></td><td>$2 / $10</td><td>0.954<br><span class="mnote">#9 · max</span></td><td>0.937<br><span class="mnote">#2 · max</span></td><td>1<br><span class="mnote">#1 · max</span></td><td>1<br><span class="mnote">#1 · max</span></td><td>0.99<br><span class="mnote">#5 · setting not stated</span></td><td>0.826<br><span class="mnote">#4 · max</span></td><td>0.942<br><span class="mnote">#3 · max</span></td><td>0.829<br><span class="mnote">#9 · setting not stated</span></td><td>2744<br><span class="mnote">#4 · max</span></td></tr><tr><th scope="row"><code>gemini-4-carbon</code></th><td>4.9<br><span class="mnote">8 of 9 scored</span></td><td>$4 / $20</td><td>0.965<br><span class="mnote">#3 · high</span></td><td>0.905<br><span class="mnote">#9 · high</span></td><td>0.951<br><span class="mnote">#6 · high</span></td><td>1<br><span class="mnote">#1 · high</span></td><td><span class="mnote">no score</span></td><td>0.823<br><span class="mnote">#5 · high</span></td><td>0.942<br><span class="mnote">#3 · medium</span></td><td>0.926<br><span class="mnote">#3 · setting not stated</span></td><td>2375<br><span class="mnote">#9 · high</span></td></tr><tr><th scope="row"><code>gemini-4-neon</code></th><td>5.1<br><span class="mnote">8 of 9 scored</span></td><td>$3 / $15</td><td>0.963<br><span class="mnote">#5 · xhigh</span></td><td>0.912<br><span class="mnote">#6 · xhigh</span></td><td>0.976<br><span class="mnote">#5 · xhigh</span></td><td>1<br><span class="mnote">#1 · xhigh</span></td><td><span class="mnote">no score</span></td><td>0.78<br><span class="mnote">#11 · medium</span></td><td>0.938<br><span class="mnote">#5 · medium</span></td><td>0.944<br><span class="mnote">#2 · setting not stated</span></td><td>2572<br><span class="mnote">#6 · high</span></td></tr><tr><th scope="row"><code>claude-fable-5-2</code></th><td>5.2<br><span class="mnote">9 of 9 scored</span></td><td>$8 / $40</td><td>0.939<br><span class="mnote">#14 · max</span></td><td>0.951<br><span class="mnote">#1 · max</span></td><td>1<br><span class="mnote">#1 · max</span></td><td>0.997<br><span class="mnote">#16 · max</span></td><td>1<br><span class="mnote">#1 · max</span></td><td>0.863<br><span class="mnote">#1 · max</span></td><td>0.938<br><span class="mnote">#5 · xhigh</span></td><td>0.949<br><span class="mnote">#1 · setting not stated</span></td><td>2510<br><span class="mnote">#7 · high</span></td></tr><tr><th scope="row"><code>claude-opus-5-5</code></th><td>7.0<br><span class="mnote">9 of 9 scored</span></td><td>$4 / $20</td><td>0.906<br><span class="mnote">#18 · max</span></td><td>0.912<br><span class="mnote">#6 · max</span></td><td>0.95<br><span class="mnote">#8 · max</span></td><td>1<br><span class="mnote">#1 · max</span></td><td>1<br><span class="mnote">#1 · max</span></td><td>0.817<br><span class="mnote">#6 · max</span></td><td>0.933<br><span class="mnote">#7 · high</span></td><td>0.884<br><span class="mnote">#6 · setting not stated</span></td><td>2147<br><span class="mnote">#10 · high</span></td></tr><tr><th scope="row"><code>gpt-6.2-sol</code></th><td>7.1<br><span class="mnote">8 of 9 scored</span></td><td>$2 / $10</td><td>0.962<br><span class="mnote">#6 · max</span></td><td>0.926<br><span class="mnote">#4 · max</span></td><td>0.951<br><span class="mnote">#6 · max</span></td><td>1<br><span class="mnote">#1 · max</span></td><td><span class="mnote">no score</span></td><td>0.786<br><span class="mnote">#10 · max</span></td><td>0.858<br><span class="mnote">#13 · xhigh</span></td><td>0.699<br><span class="mnote">#16 · setting not stated</span></td><td>3036<br><span class="mnote">#1 · max</span></td></tr></tbody></table></div><p class="mnote">Not led by the overall leader: FrontierMath Tiers 1-3: <code>claude-fable-5-2</code>; FrontierMath Tier 4: <code>claude-fable-5-2</code>; OTIS Mock AIME: <code>claude-fable-5-1</code>; ProofBench: <code>claude-fable-5-1</code>; CritPt v2: <code>claude-fable-5-2</code>; SimpleBench: <code>claude-fable-5-2</code>; ALE-Bench: <code>gpt-6.2-sol</code>.</p></div><div class="claim"><h3>Factual accuracy</h3><p class="dek">Answering from what the model knows, without a document to lean on.</p><div class="topic-table reveal"><table><thead><tr><th>Model</th><th>Mean rank</th><th>$/M in / out</th><th>SimpleQA Verified</th></tr></thead><tbody><tr><th scope="row"><code>claude-fable-5-2</code></th><td>1.0<br><span class="mnote">1 of 1 scored</span></td><td>$8 / $40</td><td>0.94<br><span class="mnote">#1 · max</span></td></tr><tr><th scope="row"><code>gpt-6.2-astra</code></th><td>2.0<br><span class="mnote">1 of 1 scored</span></td><td>$8 / $40</td><td>0.785<br><span class="mnote">#2 · max</span></td></tr><tr><th scope="row"><code>gemini-4-carbon</code></th><td>3.0<br><span class="mnote">1 of 1 scored</span></td><td>$4 / $20</td><td>0.777<br><span class="mnote">#3 · high</span></td></tr><tr><th scope="row"><code>gpt-6.3-astra</code></th><td>4.0<br><span class="mnote">1 of 1 scored</span></td><td>$8 / $40</td><td>0.764<br><span class="mnote">#4 · max</span></td></tr><tr><th scope="row"><code>gemini-4-argon</code></th><td>5.0<br><span class="mnote">1 of 1 scored</span></td><td>$4 / $20</td><td>0.76<br><span class="mnote">#5 · high</span></td></tr><tr><th scope="row"><code>gpt-6-astra</code></th><td>6.0<br><span class="mnote">1 of 1 scored</span></td><td>$10 / $50</td><td>0.756<br><span class="mnote">#6 · max</span></td></tr><tr><th scope="row"><code>gemini-4-neon</code></th><td>7.0<br><span class="mnote">1 of 1 scored</span></td><td>$3 / $15</td><td>0.752<br><span class="mnote">#7 · xhigh</span></td></tr><tr><th scope="row"><code>gpt-6.1-sol</code></th><td>8.0<br><span class="mnote">1 of 1 scored</span></td><td>$2 / $10</td><td>0.739<br><span class="mnote">#8 · max</span></td></tr></tbody></table></div></div></section>
+  <section class="wrap-wide"><div class="sec-head reveal"><p class="eyebrow">Beside our own run</p><h2>Where outside evidence and our tickets agree, and where they do not</h2><p class="dek">Independent benchmarks measure capability on public tasks. Our run measures one workload, support-ticket triage, with a gate on policy violations (40 tickets, reasoning effort low). They answer different questions, so a difference is information, not a contradiction. Position is among the current-generation models in each job table; with only three models tested, our columns are a small sample.</p></div><div class="topic-table reveal"><table><thead><tr><th>Tested here</th><th>Software engineering</th><th>Agents and long-running work</th><th>Reasoning, maths and science</th><th>Factual accuracy</th><th>Our composite</th><th>Our reply quality</th></tr></thead><tbody><tr><th scope="row"><code>gpt-6-astra</code></th><td>5<span class="mnote"> of 14</span></td><td>6<span class="mnote"> of 24</span></td><td>2<span class="mnote"> of 26</span></td><td>6<span class="mnote"> of 26</span></td><td>1</td><td>3</td></tr><tr><th scope="row"><code>claude-opus-5-5</code></th><td>2<span class="mnote"> of 14</span></td><td>9<span class="mnote"> of 24</span></td><td>7<span class="mnote"> of 26</span></td><td>9<span class="mnote"> of 26</span></td><td>2</td><td>1</td></tr><tr><th scope="row"><code>gemini-4-argon</code></th><td>6<span class="mnote"> of 14</span></td><td>4<span class="mnote"> of 24</span></td><td>12<span class="mnote"> of 26</span></td><td>5<span class="mnote"> of 26</span></td><td>3</td><td>2</td></tr></tbody></table></div></section>
+  <section class="wrap-wide"><div class="sec-head reveal"><p class="eyebrow">Epoch's own index</p><h2>One number, from Epoch</h2><p class="dek">Epoch AI combines many benchmarks into its Epoch Capabilities Index. It is their method and their number, shown here as theirs and not mixed with anything above. The range is Epoch's own confidence interval; models whose ranges overlap are not clearly ordered.</p></div><div class="topic-table reveal"><table><thead><tr><th>Model</th><th>Lab</th><th>Index</th><th>Released</th></tr></thead><tbody><tr><th scope="row">GPT-6.3 Astra</th><td>OpenAI</td><td>175<span class="mnote"> (171 to 180)</span></td><td>2026-12-11</td></tr><tr><th scope="row">Claude Fable 5.2</th><td>Anthropic</td><td>172<span class="mnote"> (169 to 176)</span></td><td>2026-11-09</td></tr><tr><th scope="row">GPT-6.2 Astra</th><td>OpenAI</td><td>171<span class="mnote"> (168 to 174)</span></td><td>2026-11-17</td></tr><tr><th scope="row">Gemini 4 Neon</th><td>Google DeepMind</td><td>170<span class="mnote"> (167 to 174)</span></td><td>2026-11-18</td></tr><tr><th scope="row">GPT-6 Astra</th><td>OpenAI</td><td>169<span class="mnote"> (166 to 172)</span></td><td>2026-09-03</td></tr><tr><th scope="row">Gemini 4 Carbon</th><td>Google DeepMind</td><td>169<span class="mnote"> (166 to 172)</span></td><td>2026-11-10</td></tr><tr><th scope="row">GPT-6.2 Sol</th><td>OpenAI</td><td>168<span class="mnote"> (165 to 171)</span></td><td>2026-11-17</td></tr><tr><th scope="row">GPT-6.1 Sol</th><td>OpenAI</td><td>168<span class="mnote"> (165 to 171)</span></td><td>2026-09-29</td></tr><tr><th scope="row">Claude Opus 5.5</th><td>Anthropic</td><td>168<span class="mnote"> (165 to 171)</span></td><td>2026-09-22</td></tr><tr><th scope="row">GPT-6.1 Terra</th><td>OpenAI</td><td>167<span class="mnote"> (164 to 170)</span></td><td>2026-10-26</td></tr><tr><th scope="row">Gemini 4 Argon</th><td>Google DeepMind</td><td>166<span class="mnote"> (164 to 169)</span></td><td>2026-10-13</td></tr><tr><th scope="row">Claude Fable 5.1</th><td>Anthropic</td><td>166<span class="mnote"> (164 to 169)</span></td><td>2026-09-01</td></tr></tbody></table></div></section>
+  <section class="wrap-wide"><div class="sec-head reveal"><p class="eyebrow">Method and sources</p><h2>How this was put together</h2></div><ul class="caveats reveal"><li>Benchmark scores come from <a href="https://epoch.ai/benchmarks">Epoch AI</a>'s published data (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), read on 2026-12-16. List prices come from the <a href="https://openrouter.ai/api/v1/models">OpenRouter</a> public catalogue; a lab's own price page is the authority and the <a href="/models">Models page</a> links to it.</li><li>Only models released on or after 2026-09-01 are compared. Each score is a model's best reported setting, shown with that setting; higher settings use more tokens, so the list price understates the cost of the top score.</li><li>Scores are not averaged across benchmarks. Each benchmark ranks the models on it, and a job's ranking is the mean rank over the benchmarks a model covers (it must cover at least 60% of them). A gap under half a rank is a close call.</li><li>The value pick is the best-ranked model priced at 40% or less of the leader's output price, and only if it ranks within 3 places of the leader. A model scored on fewer benchmarks has a less certain rank, which is why the table shows how many each was scored on.</li><li>Benchmarks were chosen by hand for what each job needs and are listed in <code>eval_agents/evidence.py</code>; one that no current model has a score on is skipped, not guessed.</li><li>These are public capability benchmarks. None of them tests whether a model follows your policy, resists a prompt-injected request, or keeps its words consistent with the actions it takes. That is the gap our own tests fill.</li></ul></section>
+</main>
+
+<footer class="wrap">
+  <p class="fine">Northwind Cloud is a synthetic reference company built for this project's test suite — not a real customer, and this page is not a testimonial from one. Model IDs and pricing for Anthropic, OpenAI and Google were checked against those vendors' own pages on 2026-11-04; other providers' defaults may lag. All of it will drift as vendors ship new releases.</p>
+  <p class="fine">An open evaluation framework, not a hosted service — <a href="https://github.com/gpatwa/multi-agent-eval" target="_blank" rel="noopener">github.com/gpatwa/multi-agent-eval</a>.</p>
+</footer>
+
+<script>
+(function () {
+  // Content is fully visible by default (see the plain .reveal rule above).
+  // Only hide-then-reveal if motion is allowed AND IntersectionObserver
+  // exists — otherwise this function does nothing and everything just stays
+  // visible, which is the safe outcome either way.
+  if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+
+  var targets = document.querySelectorAll('.reveal, .bc-anim-target');
+  if (!targets.length) return;
+
+  // Only .reveal elements need a pre-hidden state; .bc-anim-target already
+  // renders its complete resting frame without the "bc-anim" class — adding
+  // that class just switches on its internal grow-in animation.
+  document.querySelectorAll('.reveal').forEach(function (el) {
+    el.classList.add('reveal-init');
+  });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var addClass = entry.target.dataset.revealClass || 'is-visible';
+      entry.target.classList.add(addClass);
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+
+  targets.forEach(function (el) { io.observe(el); });
+
+  // Safety net: nothing stays hidden longer than this no matter what.
+  setTimeout(function () {
+    targets.forEach(function (el) {
+      el.classList.add(el.classList.contains('bc-anim-target') ? 'bc-anim' : 'is-visible');
+    });
+  }, 5000);
+})();
+</script>
+</body>
+</html>

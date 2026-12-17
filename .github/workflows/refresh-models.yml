@@ -4,6 +4,8 @@ name: Refresh model releases
 # the regenerated docs/models.html, then starts the site deploy. Anthropic's rows are rewritten from its model pages;
 # OpenAI and Google pages are watched and any new model ID is listed on the page as "not yet reviewed". A vendor
 # page that cannot be read fails this job (exit 3) instead of quietly leaving old data. See scripts/refresh_models.py.
+# The same job re-reads Epoch AI's benchmark data and OpenRouter's prices into docs/data/evidence.json and regenerates
+# docs/intel.html (scripts/refresh_evidence.py).
 
 on:
   schedule:
@@ -32,6 +34,8 @@ jobs:
       - run: pip install -r requirements-lock.txt
       - name: Refresh from vendor pages
         run: python scripts/refresh_models.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Refresh independent evidence and prices
+        run: python scripts/refresh_evidence.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit and deploy if changed
         env:
           GH_TOKEN: ${{ github.token }}
@@ -42,7 +46,7 @@ jobs:
           fi
           git config user.name "model-ledger-bot"
           git config user.email "model-ledger-bot@users.noreply.github.com"
-          git add docs/data/models.json docs/models.html
-          git commit -m "Refresh model releases from vendor pages"
+          git add docs/data/models.json docs/models.html docs/data/evidence.json docs/intel.html
+          git commit -m "Refresh model releases and independent evidence"
           git push origin HEAD:main
           gh workflow run deploy-site.yml --ref main

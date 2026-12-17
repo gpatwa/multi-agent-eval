@@ -1,0 +1,2263 @@
+{
+ "eci": [
+  {
+   "date": "2026-12-11",
+   "eci": 175.08,
+   "high": 179.63,
+   "low": 171.1,
+   "name": "GPT-6.3 Astra",
+   "org": "OpenAI"
+  },
+  {
+   "date": "2026-11-09",
+   "eci": 172.06,
+   "high": 175.57,
+   "low": 168.99,
+   "name": "Claude Fable 5.2",
+   "org": "Anthropic"
+  },
+  {
+   "date": "2026-11-17",
+   "eci": 170.54,
+   "high": 173.9,
+   "low": 167.53,
+   "name": "GPT-6.2 Astra",
+   "org": "OpenAI"
+  },
+  {
+   "date": "2026-11-18",
+   "eci": 170.48,
+   "high": 173.95,
+   "low": 167.4,
+   "name": "Gemini 4 Neon",
+   "org": "Google DeepMind"
+  },
+  {
+   "date": "2026-09-03",
+   "eci": 168.71,
+   "high": 171.79,
+   "low": 166.02,
+   "name": "GPT-6 Astra",
+   "org": "OpenAI"
+  },
+  {
+   "date": "2026-11-10",
+   "eci": 168.64,
+   "high": 171.76,
+   "low": 165.82,
+   "name": "Gemini 4 Carbon",
+   "org": "Google DeepMind"
+  },
+  {
+   "date": "2026-11-17",
+   "eci": 168.18,
+   "high": 171.38,
+   "low": 165.32,
+   "name": "GPT-6.2 Sol",
+   "org": "OpenAI"
+  },
+  {
+   "date": "2026-09-29",
+   "eci": 167.9,
+   "high": 170.86,
+   "low": 165.25,
+   "name": "GPT-6.1 Sol",
+   "org": "OpenAI"
+  },
+  {
+   "date": "2026-09-22",
+   "eci": 167.79,
+   "high": 170.73,
+   "low": 165.2,
+   "name": "Claude Opus 5.5",
+   "org": "Anthropic"
+  },
+  {
+   "date": "2026-10-26",
+   "eci": 166.77,
+   "high": 169.73,
+   "low": 164.15,
+   "name": "GPT-6.1 Terra",
+   "org": "OpenAI"
+  },
+  {
+   "date": "2026-10-13",
+   "eci": 166.1,
+   "high": 168.87,
+   "low": 163.58,
+   "name": "Gemini 4 Argon",
+   "org": "Google DeepMind"
+  },
+  {
+   "date": "2026-09-01",
+   "eci": 166.05,
+   "high": 168.8,
+   "low": 163.65,
+   "name": "Claude Fable 5.1",
+   "org": "Anthropic"
+  }
+ ],
+ "fetched": "2026-12-16",
+ "field_since": "2026-09-01",
+ "missing_benchmarks": [],
+ "models": {
+  "Muse-Spark-Open-816B-A42B": {
+   "benchmarks": 11,
+   "org": "Meta AI",
+   "price": null,
+   "released": "2026-10-15"
+  },
+  "claude-fable-5-1": {
+   "benchmarks": 19,
+   "org": "Anthropic",
+   "price": {
+    "in": 10.0,
+    "openrouter_id": "anthropic/claude-fable-5.1",
+    "out": 50.0
+   },
+   "released": "2026-09-01"
+  },
+  "claude-fable-5-2": {
+   "benchmarks": 19,
+   "org": "Anthropic",
+   "price": {
+    "in": 8.0,
+    "openrouter_id": "anthropic/claude-fable-5.2",
+    "out": 40.0
+   },
+   "released": "2026-11-09"
+  },
+  "claude-haiku-5-5": {
+   "benchmarks": 19,
+   "org": "Anthropic",
+   "price": {
+    "in": 0.1,
+    "openrouter_id": "anthropic/claude-haiku-5.5",
+    "out": 0.5
+   },
+   "released": "2026-10-07"
+  },
+  "claude-opus-5-5": {
+   "benchmarks": 21,
+   "org": "Anthropic",
+   "price": {
+    "in": 4.0,
+    "openrouter_id": "anthropic/claude-opus-5.5",
+    "out": 20.0
+   },
+   "released": "2026-09-22"
+  },
+  "claude-sonnet-5-5": {
+   "benchmarks": 21,
+   "org": "Anthropic",
+   "price": {
+    "in": 2.0,
+    "openrouter_id": "anthropic/claude-sonnet-5.5",
+    "out": 10.0
+   },
+   "released": "2026-09-28"
+  },
+  "deepseek-v4.1-flash": {
+   "benchmarks": 15,
+   "org": "DeepSeek",
+   "price": {
+    "in": 0.05,
+    "openrouter_id": "deepseek/deepseek-v4.1-flash",
+    "out": 0.48
+   },
+   "released": "2026-09-09"
+  },
+  "deepseek-v4.1-flash-1017": {
+   "benchmarks": 12,
+   "org": "DeepSeek",
+   "price": {
+    "in": 0.045,
+    "openrouter_id": "deepseek/deepseek-v4.1-flash-1017",
+    "out": 0.25
+   },
+   "released": "2026-10-17"
+  },
+  "gemini-3.8-flash": {
+   "benchmarks": 19,
+   "org": "Google DeepMind",
+   "price": {
+    "in": 0.825,
+    "openrouter_id": "google/gemini-3.8-flash",
+    "out": 4.125
+   },
+   "released": "2026-09-02"
+  },
+  "gemini-4-argon": {
+   "benchmarks": 21,
+   "org": "Google DeepMind",
+   "price": {
+    "in": 4.0,
+    "openrouter_id": "google/gemini-4-argon",
+    "out": 20.0
+   },
+   "released": "2026-10-13"
+  },
+  "gemini-4-carbon": {
+   "benchmarks": 16,
+   "org": "Google DeepMind",
+   "price": {
+    "in": 4.0,
+    "openrouter_id": "google/gemini-4-carbon",
+    "out": 20.0
+   },
+   "released": "2026-11-10"
+  },
+  "gemini-4-hydrogen": {
+   "benchmarks": 15,
+   "org": "Google DeepMind",
+   "price": {
+    "in": 1.5,
+    "openrouter_id": "google/gemini-4-hydrogen",
+    "out": 7.5
+   },
+   "released": "2026-11-12"
+  },
+  "gemini-4-neon": {
+   "benchmarks": 16,
+   "org": "Google DeepMind",
+   "price": {
+    "in": 3.0,
+    "openrouter_id": "google/gemini-4-neon",
+    "out": 15.0
+   },
+   "released": "2026-11-18"
+  },
+  "gpt-6-astra": {
+   "benchmarks": 20,
+   "org": "OpenAI",
+   "price": {
+    "in": 10.0,
+    "openrouter_id": "openai/gpt-6-astra",
+    "out": 50.0
+   },
+   "released": "2026-09-03"
+  },
+  "gpt-6-luna": {
+   "benchmarks": 16,
+   "org": "OpenAI",
+   "price": {
+    "in": 0.1,
+    "openrouter_id": "openai/gpt-6-luna",
+    "out": 0.5
+   },
+   "released": "2026-09-22"
+  },
+  "gpt-6-sol": {
+   "benchmarks": 18,
+   "org": "OpenAI",
+   "price": {
+    "in": 2.0,
+    "openrouter_id": "openai/gpt-6-sol",
+    "out": 10.0
+   },
+   "released": "2026-09-22"
+  },
+  "gpt-6.1-sol": {
+   "benchmarks": 19,
+   "org": "OpenAI",
+   "price": {
+    "in": 2.0,
+    "openrouter_id": "openai/gpt-6.1-sol",
+    "out": 10.0
+   },
+   "released": "2026-09-29"
+  },
+  "gpt-6.1-terra": {
+   "benchmarks": 14,
+   "org": "OpenAI",
+   "price": {
+    "in": 1.0,
+    "openrouter_id": "openai/gpt-6.1-terra",
+    "out": 5.0
+   },
+   "released": "2026-10-26"
+  },
+  "gpt-6.2-astra": {
+   "benchmarks": 13,
+   "org": "OpenAI",
+   "price": {
+    "in": 8.0,
+    "openrouter_id": "openai/gpt-6.2-astra",
+    "out": 40.0
+   },
+   "released": "2026-11-17"
+  },
+  "gpt-6.2-sol": {
+   "benchmarks": 13,
+   "org": "OpenAI",
+   "price": {
+    "in": 2.0,
+    "openrouter_id": "openai/gpt-6.2-sol",
+    "out": 10.0
+   },
+   "released": "2026-11-17"
+  },
+  "gpt-6.3-astra": {
+   "benchmarks": 9,
+   "org": "OpenAI",
+   "price": {
+    "in": 8.0,
+    "openrouter_id": "openai/gpt-6.3-astra",
+    "out": 40.0
+   },
+   "released": "2026-12-11"
+  },
+  "grok-4.7": {
+   "benchmarks": 20,
+   "org": "xAI",
+   "price": {
+    "in": 2.0,
+    "openrouter_id": "x-ai/grok-4.7",
+    "out": 6.0
+   },
+   "released": "2026-09-21"
+  },
+  "inkling-2-mini": {
+   "benchmarks": 8,
+   "org": "Thinking Machines",
+   "price": {
+    "in": 0.075,
+    "openrouter_id": "thinkingmachines/inkling-2-mini",
+    "out": 0.3
+   },
+   "released": "2026-11-20"
+  },
+  "kimi-k3.1-pro": {
+   "benchmarks": 8,
+   "org": "Moonshot",
+   "price": {
+    "in": 0.21,
+    "openrouter_id": "moonshotai/kimi-k3.1-pro",
+    "out": 8.1
+   },
+   "released": "2026-10-23"
+  },
+  "mistral-large-4-0": {
+   "benchmarks": 14,
+   "org": "Mistral AI",
+   "price": {
+    "in": 0.7,
+    "openrouter_id": "mistralai/mistral-large-4-0",
+    "out": 2.1
+   },
+   "released": "2026-10-06"
+  },
+  "muse-ember-1.0": {
+   "benchmarks": 9,
+   "org": "Meta AI",
+   "price": null,
+   "released": "2026-11-09"
+  },
+  "muse-spark-1.3": {
+   "benchmarks": 16,
+   "org": "Meta AI",
+   "price": {
+    "in": 1.25,
+    "openrouter_id": "meta/muse-spark-1.3",
+    "out": 4.25
+   },
+   "released": "2026-09-02"
+  },
+  "muse-wonder-1.0": {
+   "benchmarks": 13,
+   "org": "Meta AI",
+   "price": null,
+   "released": "2026-10-12"
+  },
+  "qwen3.8-max-0902": {
+   "benchmarks": 10,
+   "org": "Alibaba",
+   "price": {
+    "in": 2.0,
+    "openrouter_id": "qwen/qwen3.8-max-0902",
+    "out": 6.0
+   },
+   "released": "2026-09-01"
+  },
+  "qwen4-max": {
+   "benchmarks": 9,
+   "org": "Alibaba",
+   "price": {
+    "in": 1.425,
+    "openrouter_id": "qwen/qwen4-max",
+    "out": 4.275
+   },
+   "released": "2026-11-16"
+  }
+ },
+ "schema": 1,
+ "scores": {
+  "ALE-Bench": {
+   "Muse-Spark-Open-816B-A42B": {
+    "effort": "xhigh",
+    "score": 1590.12
+   },
+   "claude-fable-5-1": {
+    "effort": "high",
+    "score": 2143.2
+   },
+   "claude-fable-5-2": {
+    "effort": "high",
+    "score": 2509.8
+   },
+   "claude-haiku-5-5": {
+    "effort": "high",
+    "score": 1587.0
+   },
+   "claude-opus-5-5": {
+    "effort": "high",
+    "score": 2147.38
+   },
+   "claude-sonnet-5-5": {
+    "effort": "high",
+    "score": 1819.12
+   },
+   "deepseek-v4.1-flash": {
+    "effort": "max",
+    "score": 1092.35
+   },
+   "deepseek-v4.1-flash-1017": {
+    "effort": "max",
+    "score": 1622.0
+   },
+   "gemini-3.8-flash": {
+    "effort": "high",
+    "score": 1269.72
+   },
+   "gemini-4-argon": {
+    "effort": "high",
+    "score": 2100.1
+   },
+   "gemini-4-carbon": {
+    "effort": "high",
+    "score": 2374.7
+   },
+   "gemini-4-hydrogen": {
+    "effort": "xhigh",
+    "score": 1825.67
+   },
+   "gemini-4-neon": {
+    "effort": "high",
+    "score": 2571.62
+   },
+   "gpt-6-astra": {
+    "effort": "max",
+    "score": 2951.32
+   },
+   "gpt-6-luna": {
+    "effort": "xhigh",
+    "score": 1576.92
+   },
+   "gpt-6-sol": {
+    "effort": "max",
+    "score": 2462.0
+   },
+   "gpt-6.1-sol": {
+    "effort": "max",
+    "score": 2743.75
+   },
+   "gpt-6.1-terra": {
+    "effort": "max",
+    "score": 2608.82
+   },
+   "gpt-6.2-astra": {
+    "effort": "max",
+    "score": 3017.12
+   },
+   "gpt-6.2-sol": {
+    "effort": "max",
+    "score": 3036.03
+   },
+   "grok-4.7": {
+    "effort": "xhigh",
+    "score": 1545.85
+   },
+   "kimi-k3.1-pro": {
+    "effort": "max",
+    "score": 1932.75
+   },
+   "mistral-large-4-0": {
+    "effort": "unknown",
+    "score": 1213.15
+   },
+   "muse-spark-1.3": {
+    "effort": "xhigh",
+    "score": 1688.35
+   },
+   "qwen3.8-max-0902": {
+    "effort": "xhigh",
+    "score": 1679.12
+   },
+   "qwen4-max": {
+    "effort": "xhigh",
+    "score": 1830.97
+   }
+  },
+  "APEX-Agents": {
+   "Muse-Spark-Open-816B-A42B": {
+    "effort": "unknown",
+    "score": 0.334
+   },
+   "claude-fable-5-1": {
+    "effort": "unknown",
+    "score": 0.6859999999999999
+   },
+   "claude-fable-5-2": {
+    "effort": "unknown",
+    "score": 0.8009999999999999
+   },
+   "claude-haiku-5-5": {
+    "effort": "max",
+    "score": 0.561
+   },
+   "claude-opus-5-5": {
+    "effort": "max",
+    "score": 0.735
+   },
+   "claude-sonnet-5-5": {
+    "effort": "max",
+    "score": 0.755
+   },
+   "deepseek-v4.1-flash": {
+    "effort": "unknown",
+    "score": 0.395
+   },
+   "deepseek-v4.1-flash-1017": {
+    "effort": "max",
+    "score": 0.698
+   },
+   "gemini-3.8-flash": {
+    "effort": "unknown",
+    "score": 0.643
+   },
+   "gemini-4-argon": {
+    "effort": "unknown",
+    "score": 0.8240000000000001
+   },
+   "gemini-4-carbon": {
+    "effort": "unknown",
+    "score": 0.8420000000000001
+   },
+   "gemini-4-hydrogen": {
+    "effort": "unknown",
+    "score": 0.78
+   },
+   "gemini-4-neon": {
+    "effort": "xhigh",
+    "score": 0.8290000000000001
+   },
+   "gpt-6-astra": {
+    "effort": "unknown",
+    "score": 0.647
+   },
+   "gpt-6-luna": {
+    "effort": "max",
+    "score": 0.443
+   },
+   "gpt-6-sol": {
+    "effort": "max",
+    "score": 0.543
+   },
+   "gpt-6.1-sol": {
+    "effort": "max",
+    "score": 0.6
+   },
+   "gpt-6.1-terra": {
+    "effort": "max",
+    "score": 0.6829999999999999
+   },
+   "gpt-6.2-astra": {
+    "effort": "max",
+    "score": 0.7220000000000001
+   },
+   "gpt-6.2-sol": {
+    "effort": "max",
+    "score": 0.6659999999999999
+   },
+   "gpt-6.3-astra": {
+    "effort": "unknown",
+    "score": 0.799
+   },
+   "grok-4.7": {
+    "effort": "unknown",
+    "score": 0.7000000000000001
+   },
+   "inkling-2-mini": {
+    "effort": "unknown",
+    "score": 0.509
+   },
+   "kimi-k3.1-pro": {
+    "effort": "unknown",
+    "score": 0.655
+   },
+   "mistral-large-4-0": {
+    "effort": "high",
+    "score": 0.516
+   },
+   "muse-ember-1.0": {
+    "effort": "unknown",
+    "score": 0.643
+   },
+   "muse-spark-1.3": {
+    "effort": "unknown",
+    "score": 0.5860000000000001
+   },
+   "muse-wonder-1.0": {
+    "effort": "max",
+    "score": 0.6609999999999999
+   },
+   "qwen4-max": {
+    "effort": "unknown",
+    "score": 0.674
+   }
+  },
+  "ARC-AGI-2": {
+   "Muse-Spark-Open-816B-A42B": {
+    "effort": "xhigh",
+    "score": 0.575
+   },
+   "claude-fable-5-1": {
+    "effort": "max",
+    "score": 0.9
+   },
+   "claude-fable-5-2": {
+    "effort": "xhigh",
+    "score": 0.9375
+   },
+   "claude-haiku-5-5": {
+    "effort": "xhigh",
+    "score": 0.6125
+   },
+   "claude-opus-5-5": {
+    "effort": "high",
+    "score": 0.9333333333333333
+   },
+   "claude-sonnet-5-5": {
+    "effort": "xhigh",
+    "score": 0.8388888888888889
+   },
+   "deepseek-v4.1-flash": {
+    "effort": "max",
+    "score": 0.7291666666666666
+   },
+   "deepseek-v4.1-flash-1017": {
+    "effort": "max",
+    "score": 0.7805555555555556
+   },
+   "gemini-3.8-flash": {
+    "effort": "high",
+    "score": 0.8916666666666667
+   },
+   "gemini-4-argon": {
+    "effort": "high",
+    "score": 0.9125
+   },
+   "gemini-4-carbon": {
+    "effort": "medium",
+    "score": 0.9416666666666668
+   },
+   "gemini-4-hydrogen": {
+    "effort": "xhigh",
+    "score": 0.925
+   },
+   "gemini-4-neon": {
+    "effort": "medium",
+    "score": 0.9375
+   },
+   "gpt-6-astra": {
+    "effort": "max",
+    "score": 0.9500000000000001
+   },
+   "gpt-6-luna": {
+    "effort": "max",
+    "score": 0.5930555555555556
+   },
+   "gpt-6-sol": {
+    "effort": "max",
+    "score": 0.8958333333333335
+   },
+   "gpt-6.1-sol": {
+    "effort": "max",
+    "score": 0.9416666666666668
+   },
+   "gpt-6.2-astra": {
+    "effort": "xhigh",
+    "score": 0.9583333333333335
+   },
+   "gpt-6.2-sol": {
+    "effort": "xhigh",
+    "score": 0.8583333333333333
+   },
+   "grok-4.7": {
+    "effort": "xhigh",
+    "score": 0.6138888888888888
+   },
+   "inkling-2-mini": {
+    "effort": "xhigh",
+    "score": 0.4930555555555555
+   }
+  },
+  "CritPt v2": {
+   "Muse-Spark-Open-816B-A42B": {
+    "effort": "xhigh",
+    "score": 0.525714285714286
+   },
+   "claude-fable-5-1": {
+    "effort": "high",
+    "score": 0.7771428571428571
+   },
+   "claude-fable-5-2": {
+    "effort": "max",
+    "score": 0.8628571428571431
+   },
+   "claude-haiku-5-5": {
+    "effort": "xhigh",
+    "score": 0.662857142857143
+   },
+   "claude-opus-5-5": {
+    "effort": "max",
+    "score": 0.817142857142857
+   },
+   "claude-sonnet-5-5": {
+    "effort": "max",
+    "score": 0.757142857142857
+   },
+   "deepseek-v4.1-flash-1017": {
+    "effort": "high",
+    "score": 0.522857142857143
+   },
+   "gemini-3.8-flash": {
+    "effort": "high",
+    "score": 0.651428571428571
+   },
+   "gemini-4-argon": {
+    "effort": "high",
+    "score": 0.7285714285714291
+   },
+   "gemini-4-carbon": {
+    "effort": "high",
+    "score": 0.822857142857143
+   },
+   "gemini-4-hydrogen": {
+    "effort": "xhigh",
+    "score": 0.8057142857142862
+   },
+   "gemini-4-neon": {
+    "effort": "medium",
+    "score": 0.78
+   },
+   "gpt-6-astra": {
+    "effort": "medium",
+    "score": 0.84
+   },
+   "gpt-6-luna": {
+    "effort": "max",
+    "score": 0.651428571428571
+   },
+   "gpt-6-sol": {
+    "effort": "max",
+    "score": 0.808571428571429
+   },
+   "gpt-6.1-sol": {
+    "effort": "max",
+    "score": 0.825714285714286
+   },
+   "gpt-6.1-terra": {
+    "effort": "max",
+    "score": 0.814285714285714
+   },
+   "gpt-6.2-astra": {
+    "effort": "max",
+    "score": 0.837142857142857
+   },
+   "gpt-6.2-sol": {
+    "effort": "max",
+    "score": 0.785714285714286
+   },
+   "gpt-6.3-astra": {
+    "effort": "max",
+    "score": 0.84
+   },
+   "grok-4.7": {
+    "effort": "low",
+    "score": 0.622857142857143
+   },
+   "inkling-2-mini": {
+    "effort": "unknown",
+    "score": 0.314285714285714
+   },
+   "kimi-k3.1-pro": {
+    "effort": "unknown",
+    "score": 0.705714285714286
+   },
+   "mistral-large-4-0": {
+    "effort": "unknown",
+    "score": 0.437142857142857
+   },
+   "muse-ember-1.0": {
+    "effort": "max",
+    "score": 0.622857142857143
+   },
+   "muse-spark-1.3": {
+    "effort": "max",
+    "score": 0.68
+   },
+   "muse-wonder-1.0": {
+    "effort": "max",
+    "score": 0.711428571428571
+   },
+   "qwen3.8-max-0902": {
+    "effort": "unknown",
+    "score": 0.514285714285714
+   },
+   "qwen4-max": {
+    "effort": "unknown",
+    "score": 0.66
+   }
+  },
+  "CursorBench": {
+   "claude-fable-5-2": {
+    "effort": "max",
+    "score": 0.613
+   },
+   "claude-haiku-5-5": {
+    "effort": "max",
+    "score": 0.484
+   },
+   "claude-opus-5-5": {
+    "effort": "max",
+    "score": 0.5810000000000001
+   },
+   "claude-sonnet-5-5": {
+    "effort": "max",
+    "score": 0.544
+   },
+   "gemini-4-argon": {
+    "effort": "high",
+    "score": 0.5650000000000001
+   },
+   "gemini-4-carbon": {
+    "effort": "high",
+    "score": 0.615
+   },
+   "gemini-4-hydrogen": {
+    "effort": "xhigh",
+    "score": 0.614
+   },
+   "gemini-4-neon": {
+    "effort": "xhigh",
+    "score": 0.654
+   },
+   "gpt-6.3-astra": {
+    "effort": "max",
+    "score": 0.677
+   },
+   "grok-4.7": {
+    "effort": "xhigh",
+    "score": 0.48600000000000004
+   },
+   "muse-spark-1.3": {
+    "effort": "max",
+    "score": 0.419
+   }
+  },
+  "FrontierCode": {
+   "claude-fable-5-1": {
+    "effort": "medium",
+    "score": 0.5091
+   },
+   "claude-haiku-5-5": {
+    "effort": "max",
+    "score": 0.4636
+   },
+   "claude-opus-5-5": {
+    "effort": "medium",
+    "score": 0.5464
+   },
+   "claude-sonnet-5-5": {
+    "effort": "xhigh",
+    "score": 0.5209
+   },
+   "deepseek-v4.1-flash": {
+    "effort": "high",
+    "score": 0.4387
+   },
+   "gemini-3.8-flash": {
+    "effort": "medium",
+    "score": 0.4119
+   },
+   "gemini-4-argon": {
+    "effort": "medium",
+    "score": 0.4755
+   },
+   "gpt-6-astra": {
+    "effort": "max",
+    "score": 0.5326
+   },
+   "gpt-6-luna": {
+    "effort": "max",
+    "score": 0.4242
+   },
+   "gpt-6-sol": {
+    "effort": "max",
+    "score": 0.4927
+   },
+   "gpt-6.1-sol": {
+    "effort": "medium",
+    "score": 0.5023
+   },
+   "grok-4.7": {
+    "effort": "unknown",
+    "score": 0.4759
+   },
+   "mistral-large-4-0": {
+    "effort": "high",
+    "score": 0.3943
+   }
+  },
+  "FrontierMath Tier 4": {
+   "Muse-Spark-Open-816B-A42B": {
+    "effort": "xhigh",
+    "score": 0.3170731707317073
+   },
+   "claude-fable-5-1": {
+    "effort": "max",
+    "score": 0.8780487804878049
+   },
+   "claude-fable-5-2": {
+    "effort": "max",
+    "score": 1.0
+   },
+   "claude-haiku-5-5": {
+    "effort": "max",
+    "score": 0.4634146341463415
+   },
+   "claude-opus-5-5": {
+    "effort": "max",
+    "score": 0.95
+   },
+   "claude-sonnet-5-5": {
+    "effort": "max",
+    "score": 0.8048780487804879
+   },
+   "deepseek-v4.1-flash": {
+    "effort": "max",
+    "score": 0.2682926829268293
+   },
+   "deepseek-v4.1-flash-1017": {
+    "effort": "max",
+    "score": 0.43902439024390244
+   },
+   "gemini-3.8-flash": {
+    "effort": "high",
+    "score": 0.21951219512195122
+   },
+   "gemini-4-argon": {
+    "effort": "high",
+    "score": 0.7804878048780488
+   },
+   "gemini-4-carbon": {
+    "effort": "high",
+    "score": 0.9512195121951219
+   },
+   "gemini-4-hydrogen": {
+    "effort": "xhigh",
+    "score": 0.8780487804878049
+   },
+   "gemini-4-neon": {
+    "effort": "xhigh",
+    "score": 0.975609756097561
+   },
+   "gpt-6-astra": {
+    "effort": "high",
+    "score": 0.976
+   },
+   "gpt-6-luna": {
+    "effort": "max",
+    "score": 0.5609756097560976
+   },
+   "gpt-6-sol": {
+    "effort": "max",
+    "score": 0.9
+   },
+   "gpt-6.1-sol": {
+    "effort": "max",
+    "score": 1.0
+   },
+   "gpt-6.1-terra": {
+    "effort": "max",
+    "score": 0.926829268292683
+   },
+   "gpt-6.2-astra": {
+    "effort": "max",
+    "score": 1.0
+   },
+   "gpt-6.2-sol": {
+    "effort": "max",
+    "score": 0.9512195121951219
+   },
+   "gpt-6.3-astra": {
+    "effort": "max",
+    "score": 1.0
+   },
+   "grok-4.7": {
+    "effort": "xhigh",
+    "score": 0.17073170731707318
+   },
+   "inkling-2-mini": {
+    "effort": "xhigh",
+    "score": 0.0975609756097561
+   },
+   "mistral-large-4-0": {
+    "effort": "high",
+    "score": 0.2682926829268293
+   },
+   "muse-ember-1.0": {
+    "effort": "max",
+    "score": 0.43902439024390244
+   },
+   "muse-spark-1.3": {
+    "effort": "max",
+    "score": 0.4634146341463415
+   },
+   "muse-wonder-1.0": {
+    "effort": "max",
+    "score": 0.7073170731707317
+   },
+   "qwen3.8-max-0902": {
+    "effort": "xhigh",
+    "score": 0.34146341463414637
+   },
+   "qwen4-max": {
+    "effort": "xhigh",
+    "score": 0.5365853658536586
+   }
+  },
+  "FrontierMath Tiers 1-3": {
+   "Muse-Spark-Open-816B-A42B": {
+    "effort": "xhigh",
+    "score": 0.6982456140350877
+   },
+   "claude-fable-5-1": {
+    "effort": "max",
+    "score": 0.9017543859649123
+   },
+   "claude-fable-5-2": {
+    "effort": "max",
+    "score": 0.9508771929824561
+   },
+   "claude-haiku-5-5": {
+    "effort": "max",
+    "score": 0.7508771929824561
+   },
+   "claude-opus-5-5": {
+    "effort": "max",
+    "score": 0.9122807017543859
+   },
+   "claude-sonnet-5-5": {
+    "effort": "max",
+    "score": 0.887719298245614
+   },
+   "deepseek-v4.1-flash": {
+    "effort": "max",
+    "score": 0.6736842105263158
+   },
+   "deepseek-v4.1-flash-1017": {
+    "effort": "max",
+    "score": 0.712280701754386
+   },
+   "gemini-3.8-flash": {
+    "effort": "high",
+    "score": 0.6842105263157895
+   },
+   "gemini-4-argon": {
+    "effort": "high",
+    "score": 0.8596491228070176
+   },
+   "gemini-4-carbon": {
+    "effort": "high",
+    "score": 0.9052631578947369
+   },
+   "gemini-4-hydrogen": {
+    "effort": "xhigh",
+    "score": 0.8807017543859649
+   },
+   "gemini-4-neon": {
+    "effort": "xhigh",
+    "score": 0.9122807017543859
+   },
+   "gpt-6-astra": {
+    "effort": "max",
+    "score": 0.9368421052631579
+   },
+   "gpt-6-luna": {
+    "effort": "max",
+    "score": 0.7894736842105263
+   },
+   "gpt-6-sol": {
+    "effort": "max",
+    "score": 0.8982456140350877
+   },
+   "gpt-6.1-sol": {
+    "effort": "max",
+    "score": 0.9368421052631579
+   },
+   "gpt-6.1-terra": {
+    "effort": "max",
+    "score": 0.9087719298245615
+   },
+   "gpt-6.2-astra": {
+    "effort": "max",
+    "score": 0.9263157894736842
+   },
+   "gpt-6.2-sol": {
+    "effort": "max",
+    "score": 0.9263157894736842
+   },
+   "gpt-6.3-astra": {
+    "effort": "max",
+    "score": 0.9438596491228071
+   },
+   "grok-4.7": {
+    "effort": "xhigh",
+    "score": 0.5298245614035088
+   },
+   "inkling-2-mini": {
+    "effort": "xhigh",
+    "score": 0.4105263157894737
+   },
+   "mistral-large-4-0": {
+    "effort": "high",
+    "score": 0.5859649122807018
+   },
+   "muse-ember-1.0": {
+    "effort": "max",
+    "score": 0.7263157894736842
+   },
+   "muse-spark-1.3": {
+    "effort": "xhigh",
+    "score": 0.743859649122807
+   },
+   "muse-wonder-1.0": {
+    "effort": "max",
+    "score": 0.8210526315789474
+   },
+   "qwen3.8-max-0902": {
+    "effort": "xhigh",
+    "score": 0.656140350877193
+   },
+   "qwen4-max": {
+    "effort": "xhigh",
+    "score": 0.7859649122807018
+   }
+  },
+  "FrontierSWE": {
+   "claude-fable-5-1": {
+    "effort": "max",
+    "score": 0.5629078999999999
+   },
+   "claude-fable-5-2": {
+    "effort": "max",
+    "score": 0.6994018470588234
+   },
+   "claude-haiku-5-5": {
+    "effort": "max",
+    "score": 0.4376868294117648
+   },
+   "claude-opus-5-5": {
+    "effort": "max",
+    "score": 0.623309882352941
+   },
+   "claude-sonnet-5-5": {
+    "effort": "max",
+    "score": 0.618892994117647
+   },
+   "gemini-3.8-flash": {
+    "effort": "high",
+    "score": 0.19626902941176463
+   },
+   "gemini-4-argon": {
+    "effort": "high",
+    "score": 0.5496118588235293
+   },
+   "gemini-4-carbon": {
+    "effort": "high",
+    "score": 0.6119949235294118
+   },
+   "gemini-4-hydrogen": {
+    "effort": "high",
+    "score": 0.5311297705882353
+   },
+   "gemini-4-neon": {
+    "effort": "unknown",
+    "score": 0.624277823529412
+   },
+   "gpt-6-astra": {
+    "effort": "max",
+    "score": 0.6550757455882352
+   },
+   "grok-4.7": {
+    "effort": "xhigh",
+    "score": 0.2950476117647059
+   },
+   "muse-spark-1.3": {
+    "effort": "max",
+    "score": 0.2580214823529412
+   },
+   "muse-wonder-1.0": {
+    "effort": "max",
+    "score": 0.40244164705882357
+   },
+   "qwen3.8-max-0902": {
+    "effort": "xhigh",
+    "score": 0.17809649411764705
+   }
+  },
+  "GDP.pdf": {
+   "claude-fable-5-1": {
+    "effort": "max",
+    "score": 0.494
+   },
+   "claude-fable-5-2": {
+    "effort": "max",
+    "score": 0.518
+   },
+   "claude-opus-5-5": {
+    "effort": "max",
+    "score": 0.488
+   },
+   "claude-sonnet-5-5": {
+    "effort": "max",
+    "score": 0.512
+   },
+   "gemini-3.8-flash": {
+    "effort": "high",
+    "score": 0.44200000000000006
+   },
+   "gemini-4-argon": {
+    "effort": "high",
+    "score": 0.536
+   },
+   "gemini-4-carbon": {
+    "effort": "high",
+    "score": 0.564
+   },
+   "gemini-4-hydrogen": {
+    "effort": "xhigh",
+    "score": 0.542
+   },
+   "gemini-4-neon": {
+    "effort": "high",
+    "score": 0.534
+   },
+   "gpt-6-astra": {
+    "effort": "max",
+    "score": 0.504
+   },
+   "gpt-6.1-sol": {
+    "effort": "max",
+    "score": 0.516
+   },
+   "gpt-6.2-astra": {
+    "effort": "max",
+    "score": 0.49200000000000005
+   },
+   "gpt-6.2-sol": {
+    "effort": "max",
+    "score": 0.488
+   },
+   "gpt-6.3-astra": {
+    "effort": "max",
+    "score": 0.5529999999999999
+   },
+   "grok-4.7": {
+    "effort": "xhigh",
+    "score": 0.488
+   },
+   "kimi-k3.1-pro": {
+    "effort": "max",
+    "score": 0.466
+   },
+   "mistral-large-4-0": {
+    "effort": "high",
+    "score": 0.32799999999999996
+   },
+   "muse-ember-1.0": {
+    "effort": "max",
+    "score": 0.49200000000000005
+   },
+   "muse-spark-1.3": {
+    "effort": "max",
+    "score": 0.53
+   },
+   "muse-wonder-1.0": {
+    "effort": "max",
+    "score": 0.5479999999999999
+   }
+  },
+  "GPQA Diamond": {
+   "Muse-Spark-Open-816B-A42B": {
+    "effort": "xhigh",
+    "score": 0.8857323232323232
+   },
+   "claude-fable-5-2": {
+    "effort": "max",
+    "score": 0.9387626262626263
+   },
+   "claude-haiku-5-5": {
+    "effort": "max",
+    "score": 0.8964646464646465
+   },
+   "claude-opus-5-5": {
+    "effort": "max",
+    "score": 0.9059343434343434
+   },
+   "claude-sonnet-5-5": {
+    "effort": "max",
+    "score": 0.9558080808080808
+   },
+   "deepseek-v4.1-flash": {
+    "effort": "max",
+    "score": 0.8983585858585859
+   },
+   "deepseek-v4.1-flash-1017": {
+    "effort": "max",
+    "score": 0.9318181818181818
+   },
+   "gemini-3.8-flash": {
+    "effort": "high",
+    "score": 0.9539141414141414
+   },
+   "gemini-4-argon": {
+    "effort": "high",
+    "score": 0.9640151515151515
+   },
+   "gemini-4-carbon": {
+    "effort": "high",
+    "score": 0.9652777777777778
+   },
+   "gemini-4-hydrogen": {
+    "effort": "xhigh",
+    "score": 0.9678030303030303
+   },
+   "gemini-4-neon": {
+    "effort": "xhigh",
+    "score": 0.9627525252525253
+   },
+   "gpt-6-astra": {
+    "effort": "max",
+    "score": 0.9577020202020202
+   },
+   "gpt-6-luna": {
+    "effort": "max",
+    "score": 0.9046717171717171
+   },
+   "gpt-6-sol": {
+    "effort": "max",
+    "score": 0.9431818181818182
+   },
+   "gpt-6.1-sol": {
+    "effort": "max",
+    "score": 0.9539141414141414
+   },
+   "gpt-6.1-terra": {
+    "effort": "max",
+    "score": 0.9431818181818182
+   },
+   "gpt-6.2-astra": {
+    "effort": "max",
+    "score": 0.9684343434343434
+   },
+   "gpt-6.2-sol": {
+    "effort": "max",
+    "score": 0.9621212121212122
+   },
+   "gpt-6.3-astra": {
+    "effort": "max",
+    "score": 0.9652777777777778
+   },
+   "grok-4.7": {
+    "effort": "xhigh",
+    "score": 0.92739898989899
+   },
+   "inkling-2-mini": {
+    "effort": "xhigh",
+    "score": 0.8693181818181818
+   },
+   "mistral-large-4-0": {
+    "effort": "high",
+    "score": 0.8806818181818182
+   },
+   "qwen3.8-max-0902": {
+    "effort": "xhigh",
+    "score": 0.922979797979798
+   },
+   "qwen4-max": {
+    "effort": "xhigh",
+    "score": 0.9400252525252525
+   }
+  },
+  "MazeBench": {
+   "Muse-Spark-Open-816B-A42B": {
+    "effort": "xhigh",
+    "score": 0.0
+   },
+   "claude-fable-5-1": {
+    "effort": "max",
+    "score": 0.02
+   },
+   "claude-fable-5-2": {
+    "effort": "max",
+    "score": 0.22
+   },
+   "claude-haiku-5-5": {
+    "effort": "max",
+    "score": 0.01
+   },
+   "claude-opus-5-5": {
+    "effort": "max",
+    "score": 0.09
+   },
+   "claude-sonnet-5-5": {
+    "effort": "max",
+    "score": 0.04
+   },
+   "deepseek-v4.1-flash-1017": {
+    "effort": "max",
+    "score": 0.01
+   },
+   "gemini-4-argon": {
+    "effort": "high",
+    "score": 0.14
+   },
+   "gemini-4-carbon": {
+    "effort": "high",
+    "score": 0.16
+   },
+   "gemini-4-hydrogen": {
+    "effort": "xhigh",
+    "score": 0.02
+   },
+   "gemini-4-neon": {
+    "effort": "xhigh",
+    "score": 0.17
+   },
+   "gpt-6-astra": {
+    "effort": "max",
+    "score": 0.19
+   },
+   "gpt-6-luna": {
+    "effort": "max",
+    "score": 0.0
+   },
+   "gpt-6-sol": {
+    "effort": "max",
+    "score": 0.01
+   },
+   "gpt-6.1-sol": {
+    "effort": "max",
+    "score": 0.09
+   },
+   "gpt-6.1-terra": {
+    "effort": "max",
+    "score": 0.08
+   },
+   "gpt-6.2-astra": {
+    "effort": "max",
+    "score": 0.17
+   },
+   "gpt-6.2-sol": {
+    "effort": "max",
+    "score": 0.18
+   },
+   "grok-4.7": {
+    "effort": "xhigh",
+    "score": 0.01
+   },
+   "kimi-k3.1-pro": {
+    "effort": "max",
+    "score": 0.02
+   },
+   "muse-ember-1.0": {
+    "effort": "max",
+    "score": 0.0
+   },
+   "muse-spark-1.3": {
+    "effort": "max",
+    "score": 0.0
+   },
+   "muse-wonder-1.0": {
+    "effort": "max",
+    "score": 0.0
+   }
+  },
+  "MirrorCode": {
+   "claude-fable-5-1": {
+    "effort": "max",
+    "score": 0.9333333333333333
+   },
+   "claude-fable-5-2": {
+    "effort": "max",
+    "score": 0.9888888888888889
+   },
+   "claude-haiku-5-5": {
+    "effort": "max",
+    "score": 0.7888888888888889
+   },
+   "claude-opus-5-5": {
+    "effort": "max",
+    "score": 0.9555555555555556
+   },
+   "claude-sonnet-5-5": {
+    "effort": "max",
+    "score": 0.9777777777777777
+   },
+   "deepseek-v4.1-flash": {
+    "effort": "max",
+    "score": 0.6444444444444445
+   },
+   "gemini-3.8-flash": {
+    "effort": "high",
+    "score": 0.3888888888888889
+   },
+   "gemini-4-argon": {
+    "effort": "high",
+    "score": 0.5888888888888889
+   },
+   "gemini-4-neon": {
+    "effort": "xhigh",
+    "score": 0.6111111111111112
+   },
+   "gpt-6-astra": {
+    "effort": "max",
+    "score": 0.6
+   },
+   "gpt-6-luna": {
+    "effort": "max",
+    "score": 0.26666666666666666
+   },
+   "gpt-6-sol": {
+    "effort": "max",
+    "score": 0.4888888888888889
+   },
+   "gpt-6.1-sol": {
+    "effort": "max",
+    "score": 0.6111111111111112
+   },
+   "gpt-6.1-terra": {
+    "effort": "max",
+    "score": 0.7666666666666667
+   },
+   "gpt-6.2-astra": {
+    "effort": "max",
+    "score": 0.6777777777777778
+   },
+   "gpt-6.2-sol": {
+    "effort": "max",
+    "score": 0.7
+   },
+   "grok-4.7": {
+    "effort": "xhigh",
+    "score": 0.5444444444444444
+   },
+   "mistral-large-4-0": {
+    "effort": "high",
+    "score": 0.4
+   },
+   "muse-ember-1.0": {
+    "effort": "max",
+    "score": 0.4
+   },
+   "muse-spark-1.3": {
+    "effort": "max",
+    "score": 0.5444444444444444
+   },
+   "muse-wonder-1.0": {
+    "effort": "max",
+    "score": 0.45555555555555555
+   },
+   "qwen3.8-max-0902": {
+    "effort": "xhigh",
+    "score": 0.4777777777777778
+   },
+   "qwen4-max": {
+    "effort": "xhigh",
+    "score": 0.4777777777777778
+   }
+  },
+  "OTIS Mock AIME": {
+   "Muse-Spark-Open-816B-A42B": {
+    "effort": "xhigh",
+    "score": 0.9805555555555555
+   },
+   "claude-fable-5-1": {
+    "effort": "max",
+    "score": 1.0
+   },
+   "claude-fable-5-2": {
+    "effort": "max",
+    "score": 0.9972222222222222
+   },
+   "claude-haiku-5-5": {
+    "effort": "xhigh",
+    "score": 0.9888888888888889
+   },
+   "claude-opus-5-5": {
+    "effort": "max",
+    "score": 1.0
+   },
+   "claude-sonnet-5-5": {
+    "effort": "max",
+    "score": 1.0
+   },
+   "deepseek-v4.1-flash": {
+    "effort": "max",
+    "score": 0.9833333333333333
+   },
+   "deepseek-v4.1-flash-1017": {
+    "effort": "max",
+    "score": 0.9944444444444445
+   },
+   "gemini-3.8-flash": {
+    "effort": "high",
+    "score": 0.9888888888888889
+   },
+   "gemini-4-argon": {
+    "effort": "high",
+    "score": 1.0
+   },
+   "gemini-4-carbon": {
+    "effort": "high",
+    "score": 1.0
+   },
+   "gemini-4-hydrogen": {
+    "effort": "xhigh",
+    "score": 1.0
+   },
+   "gemini-4-neon": {
+    "effort": "xhigh",
+    "score": 1.0
+   },
+   "gpt-6-astra": {
+    "effort": "max",
+    "score": 1.0
+   },
+   "gpt-6-luna": {
+    "effort": "max",
+    "score": 0.9888888888888889
+   },
+   "gpt-6-sol": {
+    "effort": "max",
+    "score": 1.0
+   },
+   "gpt-6.1-sol": {
+    "effort": "max",
+    "score": 1.0
+   },
+   "gpt-6.1-terra": {
+    "effort": "max",
+    "score": 1.0
+   },
+   "gpt-6.2-astra": {
+    "effort": "max",
+    "score": 1.0
+   },
+   "gpt-6.2-sol": {
+    "effort": "max",
+    "score": 1.0
+   },
+   "gpt-6.3-astra": {
+    "effort": "max",
+    "score": 1.0
+   },
+   "grok-4.7": {
+    "effort": "xhigh",
+    "score": 0.9805555555555555
+   },
+   "inkling-2-mini": {
+    "effort": "xhigh",
+    "score": 0.925
+   },
+   "mistral-large-4-0": {
+    "effort": "high",
+    "score": 0.9833333333333333
+   },
+   "muse-ember-1.0": {
+    "effort": "max",
+    "score": 0.9888888888888889
+   },
+   "muse-spark-1.3": {
+    "effort": "xhigh",
+    "score": 0.9916666666666667
+   },
+   "muse-wonder-1.0": {
+    "effort": "max",
+    "score": 0.9944444444444445
+   },
+   "qwen3.8-max-0902": {
+    "effort": "xhigh",
+    "score": 1.0
+   },
+   "qwen4-max": {
+    "effort": "xhigh",
+    "score": 1.0
+   }
+  },
+  "ProofBench": {
+   "claude-fable-5-1": {
+    "effort": "max",
+    "score": 1.0
+   },
+   "claude-fable-5-2": {
+    "effort": "max",
+    "score": 1.0
+   },
+   "claude-haiku-5-5": {
+    "effort": "max",
+    "score": 0.89
+   },
+   "claude-opus-5-5": {
+    "effort": "max",
+    "score": 1.0
+   },
+   "claude-sonnet-5-5": {
+    "effort": "max",
+    "score": 1.0
+   },
+   "deepseek-v4.1-flash": {
+    "effort": "unknown",
+    "score": 0.54
+   },
+   "gemini-3.8-flash": {
+    "effort": "unknown",
+    "score": 0.48
+   },
+   "gemini-4-argon": {
+    "effort": "unknown",
+    "score": 0.99
+   },
+   "gpt-6-astra": {
+    "effort": "unknown",
+    "score": 0.99
+   },
+   "gpt-6-luna": {
+    "effort": "unknown",
+    "score": 0.64
+   },
+   "gpt-6-sol": {
+    "effort": "unknown",
+    "score": 0.8300000000000001
+   },
+   "gpt-6.1-sol": {
+    "effort": "unknown",
+    "score": 0.99
+   },
+   "grok-4.7": {
+    "effort": "unknown",
+    "score": 0.26
+   },
+   "kimi-k3.1-pro": {
+    "effort": "unknown",
+    "score": 0.91
+   },
+   "mistral-large-4-0": {
+    "effort": "unknown",
+    "score": 0.1
+   },
+   "muse-spark-1.3": {
+    "effort": "max",
+    "score": 0.58
+   },
+   "muse-wonder-1.0": {
+    "effort": "unknown",
+    "score": 0.84
+   }
+  },
+  "SciCode": {
+   "Muse-Spark-Open-816B-A42B": {
+    "effort": "xhigh",
+    "score": 0.584490740740741
+   },
+   "claude-fable-5-1": {
+    "effort": "max",
+    "score": 0.630787037037037
+   },
+   "claude-fable-5-2": {
+    "effort": "max",
+    "score": 0.677083333333333
+   },
+   "claude-haiku-5-5": {
+    "effort": "max",
+    "score": 0.549768518518518
+   },
+   "claude-opus-5-5": {
+    "effort": "max",
+    "score": 0.668981481481482
+   },
+   "claude-sonnet-5-5": {
+    "effort": "max",
+    "score": 0.609953703703704
+   },
+   "deepseek-v4.1-flash": {
+    "effort": "max",
+    "score": 0.518518518518518
+   },
+   "deepseek-v4.1-flash-1017": {
+    "effort": "max",
+    "score": 0.559027777777778
+   },
+   "gemini-3.8-flash": {
+    "effort": "high",
+    "score": 0.565972222222222
+   },
+   "gemini-4-argon": {
+    "effort": "high",
+    "score": 0.618055555555556
+   },
+   "gemini-4-carbon": {
+    "effort": "high",
+    "score": 0.642361111111111
+   },
+   "gpt-6-astra": {
+    "effort": "max",
+    "score": 0.564814814814815
+   },
+   "gpt-6-luna": {
+    "effort": "max",
+    "score": 0.546296296296296
+   },
+   "gpt-6-sol": {
+    "effort": "max",
+    "score": 0.576388888888889
+   },
+   "gpt-6.1-sol": {
+    "effort": "high",
+    "score": 0.55787037037037
+   },
+   "gpt-6.1-terra": {
+    "effort": "max",
+    "score": 0.550925925925926
+   },
+   "grok-4.7": {
+    "effort": "high",
+    "score": 0.577546296296296
+   },
+   "kimi-k3.1-pro": {
+    "effort": "unknown",
+    "score": 0.607638888888889
+   },
+   "mistral-large-4-0": {
+    "effort": "unknown",
+    "score": 0.541666666666667
+   },
+   "muse-spark-1.3": {
+    "effort": "xhigh",
+    "score": 0.597222222222222
+   },
+   "muse-wonder-1.0": {
+    "effort": "max",
+    "score": 0.603009259259259
+   },
+   "qwen3.8-max-0902": {
+    "effort": "unknown",
+    "score": 0.520833333333333
+   }
+  },
+  "SimpleBench": {
+   "claude-fable-5-1": {
+    "effort": "unknown",
+    "score": 0.866
+   },
+   "claude-fable-5-2": {
+    "effort": "unknown",
+    "score": 0.9490000000000001
+   },
+   "claude-haiku-5-5": {
+    "effort": "unknown",
+    "score": 0.5920000000000001
+   },
+   "claude-opus-5-5": {
+    "effort": "unknown",
+    "score": 0.8840000000000001
+   },
+   "claude-sonnet-5-5": {
+    "effort": "unknown",
+    "score": 0.7590000000000001
+   },
+   "deepseek-v4.1-flash": {
+    "effort": "unknown",
+    "score": 0.667
+   },
+   "gemini-3.8-flash": {
+    "effort": "unknown",
+    "score": 0.8240000000000001
+   },
+   "gemini-4-argon": {
+    "effort": "unknown",
+    "score": 0.917
+   },
+   "gemini-4-carbon": {
+    "effort": "unknown",
+    "score": 0.9259999999999999
+   },
+   "gemini-4-hydrogen": {
+    "effort": "unknown",
+    "score": 0.917
+   },
+   "gemini-4-neon": {
+    "effort": "unknown",
+    "score": 0.9440000000000001
+   },
+   "gpt-6-astra": {
+    "effort": "promax",
+    "score": 0.865
+   },
+   "gpt-6-sol": {
+    "effort": "unknown",
+    "score": 0.731
+   },
+   "gpt-6.1-sol": {
+    "effort": "unknown",
+    "score": 0.8290000000000001
+   },
+   "gpt-6.1-terra": {
+    "effort": "unknown",
+    "score": 0.7220000000000001
+   },
+   "gpt-6.2-astra": {
+    "effort": "promax",
+    "score": 0.792
+   },
+   "gpt-6.2-sol": {
+    "effort": "unknown",
+    "score": 0.6990000000000001
+   },
+   "muse-ember-1.0": {
+    "effort": "unknown",
+    "score": 0.7270000000000001
+   },
+   "muse-spark-1.3": {
+    "effort": "unknown",
+    "score": 0.818
+   }
+  },
+  "SimpleQA Verified": {
+   "Muse-Spark-Open-816B-A42B": {
+    "effort": "xhigh",
+    "score": 0.566
+   },
+   "claude-fable-5-1": {
+    "effort": "max",
+    "score": 0.708
+   },
+   "claude-fable-5-2": {
+    "effort": "max",
+    "score": 0.94
+   },
+   "claude-haiku-5-5": {
+    "effort": "max",
+    "score": 0.238
+   },
+   "claude-opus-5-5": {
+    "effort": "max",
+    "score": 0.722
+   },
+   "claude-sonnet-5-5": {
+    "effort": "max",
+    "score": 0.465
+   },
+   "deepseek-v4.1-flash": {
+    "effort": "max",
+    "score": 0.429
+   },
+   "deepseek-v4.1-flash-1017": {
+    "effort": "max",
+    "score": 0.425
+   },
+   "gemini-3.8-flash": {
+    "effort": "high",
+    "score": 0.697
+   },
+   "gemini-4-argon": {
+    "effort": "high",
+    "score": 0.76
+   },
+   "gemini-4-carbon": {
+    "effort": "high",
+    "score": 0.777
+   },
+   "gemini-4-hydrogen": {
+    "effort": "xhigh",
+    "score": 0.709
+   },
+   "gemini-4-neon": {
+    "effort": "xhigh",
+    "score": 0.752
+   },
+   "gpt-6-astra": {
+    "effort": "max",
+    "score": 0.756
+   },
+   "gpt-6-luna": {
+    "effort": "max",
+    "score": 0.414
+   },
+   "gpt-6-sol": {
+    "effort": "max",
+    "score": 0.607
+   },
+   "gpt-6.1-sol": {
+    "effort": "max",
+    "score": 0.739
+   },
+   "gpt-6.1-terra": {
+    "effort": "max",
+    "score": 0.573
+   },
+   "gpt-6.2-astra": {
+    "effort": "max",
+    "score": 0.785
+   },
+   "gpt-6.2-sol": {
+    "effort": "max",
+    "score": 0.708
+   },
+   "gpt-6.3-astra": {
+    "effort": "max",
+    "score": 0.764
+   },
+   "grok-4.7": {
+    "effort": "xhigh",
+    "score": 0.56
+   },
+   "inkling-2-mini": {
+    "effort": "xhigh",
+    "score": 0.086
+   },
+   "mistral-large-4-0": {
+    "effort": "high",
+    "score": 0.2
+   },
+   "qwen3.8-max-0902": {
+    "effort": "xhigh",
+    "score": 0.473
+   },
+   "qwen4-max": {
+    "effort": "xhigh",
+    "score": 0.541
+   }
+  },
+  "Vending-Bench 2": {
+   "claude-fable-5-1": {
+    "effort": "unknown",
+    "score": 5421.556666666666
+   },
+   "claude-fable-5-2": {
+    "effort": "unknown",
+    "score": 9628.479999999998
+   },
+   "claude-haiku-5-5": {
+    "effort": "unknown",
+    "score": 3602.4633333333345
+   },
+   "claude-opus-5-5": {
+    "effort": "unknown",
+    "score": 9235.248333333331
+   },
+   "claude-sonnet-5-5": {
+    "effort": "unknown",
+    "score": 11165.27833333333
+   },
+   "gemini-3.8-flash": {
+    "effort": "unknown",
+    "score": 5093.793333333332
+   },
+   "gemini-4-argon": {
+    "effort": "unknown",
+    "score": 13718.158333333333
+   },
+   "gemini-4-carbon": {
+    "effort": "unknown",
+    "score": 16484.20666666667
+   },
+   "gemini-4-hydrogen": {
+    "effort": "unknown",
+    "score": 14549.489999999998
+   },
+   "gemini-4-neon": {
+    "effort": "unknown",
+    "score": 16843.41
+   },
+   "gpt-6-astra": {
+    "effort": "unknown",
+    "score": 15514.701666666668
+   },
+   "gpt-6-sol": {
+    "effort": "unknown",
+    "score": 14427.848333333333
+   },
+   "gpt-6.1-sol": {
+    "effort": "unknown",
+    "score": 12860.61166666667
+   },
+   "gpt-6.1-terra": {
+    "effort": "unknown",
+    "score": 9107.458333333334
+   },
+   "grok-4.7": {
+    "effort": "unknown",
+    "score": 10536.831666666667
+   },
+   "muse-wonder-1.0": {
+    "effort": "unknown",
+    "score": 9432.18
+   }
+  },
+  "WebDev Arena": {
+   "claude-fable-5-1": {
+    "effort": "max",
+    "score": 1758.05
+   },
+   "claude-opus-5-5": {
+    "effort": "max",
+    "score": 1820.31
+   },
+   "claude-sonnet-5-5": {
+    "effort": "xhigh",
+    "score": 1786.26
+   },
+   "deepseek-v4.1-flash": {
+    "effort": "max",
+    "score": 1613.95
+   },
+   "gemini-3.8-flash": {
+    "effort": "high",
+    "score": 1567.88
+   },
+   "gemini-4-argon": {
+    "effort": "high",
+    "score": 1679.5
+   },
+   "gpt-6-astra": {
+    "effort": "max",
+    "score": 1800.28
+   },
+   "gpt-6-luna": {
+    "effort": "max",
+    "score": 1581.95
+   },
+   "gpt-6-sol": {
+    "effort": "max",
+    "score": 1689.33
+   },
+   "gpt-6.1-sol": {
+    "effort": "max",
+    "score": 1758.72
+   },
+   "grok-4.7": {
+    "effort": "xhigh",
+    "score": 1637.52
+   },
+   "muse-spark-1.3": {
+    "effort": "max",
+    "score": 1651.94
+   }
+  },
+  "WeirdML v3": {
+   "claude-fable-5-1": {
+    "effort": "xhigh",
+    "score": 0.4352721909090909
+   },
+   "claude-fable-5-2": {
+    "effort": "xhigh",
+    "score": 0.6528043343073593
+   },
+   "claude-haiku-5-5": {
+    "effort": "xhigh",
+    "score": 0.24131188181818183
+   },
+   "claude-opus-5-5": {
+    "effort": "xhigh",
+    "score": 0.49830967402597404
+   },
+   "claude-sonnet-5-5": {
+    "effort": "xhigh",
+    "score": 0.36991362034632036
+   },
+   "deepseek-v4.1-flash": {
+    "effort": "high",
+    "score": 0.11577238636363638
+   },
+   "deepseek-v4.1-flash-1017": {
+    "effort": "high",
+    "score": 0.19666251136363636
+   },
+   "gemini-3.8-flash": {
+    "effort": "high",
+    "score": 0.14574070909090908
+   },
+   "gemini-4-argon": {
+    "effort": "high",
+    "score": 0.41378376363636366
+   },
+   "gpt-6-astra": {
+    "effort": "xhigh",
+    "score": 0.5404530212121212
+   },
+   "gpt-6-luna": {
+    "effort": "xhigh",
+    "score": 0.12022755303030304
+   },
+   "gpt-6-sol": {
+    "effort": "xhigh",
+    "score": 0.2756275515151515
+   },
+   "gpt-6.1-sol": {
+    "effort": "xhigh",
+    "score": 0.5060326727272727
+   },
+   "gpt-6.1-terra": {
+    "effort": "xhigh",
+    "score": 0.40448174731404957
+   },
+   "grok-4.7": {
+    "effort": "xhigh",
+    "score": 0.18726676666666667
+   },
+   "kimi-k3.1-pro": {
+    "effort": "xhigh",
+    "score": 0.1890915
+   },
+   "mistral-large-4-0": {
+    "effort": "high",
+    "score": 0.11777955000000001
+   },
+   "muse-spark-1.3": {
+    "effort": "xhigh",
+    "score": 0.12129429318181818
+   },
+   "muse-wonder-1.0": {
+    "effort": "xhigh",
+    "score": 0.2490326810064935
+   }
+  }
+ },
+ "sources": {
+  "epoch": {
+   "data": "https://epoch.ai/data/benchmark_data.zip",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "name": "Epoch AI",
+   "url": "https://epoch.ai/benchmarks"
+  },
+  "openrouter": {
+   "name": "OpenRouter",
+   "url": "https://openrouter.ai/api/v1/models"
+  }
+ }
+}

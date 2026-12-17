@@ -609,7 +609,7 @@ def head(data: dict) -> str:
 
 def sitemap(data: dict) -> str:
     base = site_base(data)
-    urls = "".join(f"  <url>\n    <loc>{html.escape(base)}{path}</loc>\n  </url>\n" for path in ("/", "/models")) if base else ""
+    urls = "".join(f"  <url>\n    <loc>{html.escape(base)}{path}</loc>\n  </url>\n" for path in ("/", "/models", "/intel")) if base else ""
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
 
 
@@ -668,6 +668,12 @@ def generated_files(root, data: dict, history: dict | None = None) -> list[tuple
     if models:
         validate_models(models)
         extra.append((docs / "models.html", render_models_page(page.read_text(), models, data, site_base(data))))
+    from .intel import load as load_evidence
+    from .intel import render_page as render_intel_page
+
+    evidence = load_evidence(docs / "data" / "evidence.json")
+    if evidence:
+        extra.append((docs / "intel.html", render_intel_page(page.read_text(), evidence, data, site_base(data))))
     atom = feed(data, data["history"])
     if atom:
         extra.append((docs / "feed.xml", atom))

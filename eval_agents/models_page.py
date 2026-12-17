@@ -272,29 +272,35 @@ EXTRA_CSS = """
 """
 
 
-def render_page(index_html: str, m: dict, data: dict, base: str) -> str:
-    """The whole docs/models.html, built from the shared pieces of index.html plus the sections above."""
+def shell(index_html: str, *, title: str, description: str, path: str, intro: str, sections: list[str], base: str) -> str:
+    """A whole generated page built from the shared pieces of index.html (stylesheet, header, footer, script), so every
+    generated page keeps the front page's design. `path` is the page's own URL path, marked as current in the nav."""
     style = _between(index_html, "<style>", "</style>").replace("</style>", EXTRA_CSS + "</style>")
     header = _between(index_html, "<header>", "</header>")
     header = re.sub(r'href="#(\w+)"', r'href="/#\1"', header)
-    header = header.replace('href="/#top"', 'href="/"').replace('<a href="/models">', '<a href="/models" aria-current="page">')
+    header = header.replace('href="/#top"', 'href="/"').replace(f'<a href="{path}">', f'<a href="{path}" aria-current="page">')
     footer = _between(index_html, "<footer", "</footer>")
     script = _between(index_html, "<script>\n(function", "</script>")
     fonts = "\n".join(re.findall(r'<link (?:rel="preconnect"|href="https://fonts)[^>]*>', index_html))
-    url = f"{base}/models" if base else ""
-    meta = [f'<meta name="description" content="{esc(DESCRIPTION, quote=True)}">', '<meta name="robots" content="index, follow">',
+    url = f"{base}{path}" if base else ""
+    meta = [f'<meta name="description" content="{esc(description, quote=True)}">', '<meta name="robots" content="index, follow">',
             '<meta name="theme-color" content="#171B22">', '<link rel="icon" href="/favicon.svg" type="image/svg+xml">']
     if url:
         meta += [f'<link rel="canonical" href="{esc(url)}">', f'<meta property="og:url" content="{esc(url)}">',
                  f'<meta property="og:image" content="{esc(base)}/og-image.png">']
-    meta += ['<meta property="og:type" content="website">', f'<meta property="og:title" content="{esc(TITLE, quote=True)}">',
-             f'<meta property="og:description" content="{esc(DESCRIPTION, quote=True)}">', '<meta name="twitter:card" content="summary_large_image">']
+    meta += ['<meta property="og:type" content="website">', f'<meta property="og:title" content="{esc(title, quote=True)}">',
+             f'<meta property="og:description" content="{esc(description, quote=True)}">', '<meta name="twitter:card" content="summary_large_image">']
+    body = "\n".join(f'  <section class="wrap-wide">{s}</section>' for s in sections if s)
+    return (f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            + "\n".join(meta) + f'\n<title>{esc(title)}</title>\n{fonts}\n{style}\n</head>\n<body>\n\n{header}\n\n<main id="top">\n{intro}\n{body}\n</main>\n\n'
+            f'{footer}\n\n{script}\n</body>\n</html>\n')
+
+
+def render_page(index_html: str, m: dict, data: dict, base: str) -> str:
+    """The whole docs/models.html."""
     intro = ('<section class="wrap page-top"><div class="sec-head"><p class="eyebrow">Models</p>'
              '<h1>Models and releases, in one place</h1>'
              '<p class="dek">What Anthropic, OpenAI and Google currently list, what they report about it, and which of it we have '
              'measured ourselves. Each row links to the page it came from.</p></div></section>')
     sections = [models_section(m, data), claims_section(m), combined_section(m, data), ours_section(data), trackers_section(m)]
-    body = "\n".join(f'  <section class="wrap-wide">{s}</section>' for s in sections if s)
-    return (f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            + "\n".join(meta) + f'\n<title>{esc(TITLE)}</title>\n{fonts}\n{style}\n</head>\n<body>\n\n{header}\n\n<main id="top">\n{intro}\n{body}\n</main>\n\n'
-            f'{footer}\n\n{script}\n</body>\n</html>\n')
+    return shell(index_html, title=TITLE, description=DESCRIPTION, path="/models", intro=intro, sections=sections, base=base)
