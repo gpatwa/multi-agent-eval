@@ -2,105 +2,111 @@
  "eci": [
   {
    "date": "2026-12-11",
-   "eci": 175.08,
-   "high": 179.63,
-   "low": 171.1,
+   "eci": 174.7,
+   "high": 178.85,
+   "low": 171.04,
    "name": "GPT-6.3 Astra",
    "org": "OpenAI"
   },
   {
    "date": "2026-11-09",
-   "eci": 172.06,
-   "high": 175.57,
-   "low": 168.99,
+   "eci": 172.51,
+   "high": 176.05,
+   "low": 169.33,
    "name": "Claude Fable 5.2",
    "org": "Anthropic"
   },
   {
    "date": "2026-11-17",
-   "eci": 170.54,
-   "high": 173.9,
-   "low": 167.53,
+   "eci": 170.9,
+   "high": 174.29,
+   "low": 167.9,
    "name": "GPT-6.2 Astra",
    "org": "OpenAI"
   },
   {
    "date": "2026-11-18",
-   "eci": 170.48,
-   "high": 173.95,
-   "low": 167.4,
+   "eci": 170.46,
+   "high": 173.8,
+   "low": 167.55,
    "name": "Gemini 4 Neon",
    "org": "Google DeepMind"
   },
   {
    "date": "2026-09-03",
-   "eci": 168.71,
-   "high": 171.79,
-   "low": 166.02,
+   "eci": 169.14,
+   "high": 172.22,
+   "low": 166.38,
    "name": "GPT-6 Astra",
    "org": "OpenAI"
   },
   {
    "date": "2026-11-10",
-   "eci": 168.64,
-   "high": 171.76,
-   "low": 165.82,
+   "eci": 169.05,
+   "high": 172.18,
+   "low": 166.2,
    "name": "Gemini 4 Carbon",
    "org": "Google DeepMind"
   },
   {
    "date": "2026-11-17",
-   "eci": 168.18,
-   "high": 171.38,
-   "low": 165.32,
+   "eci": 168.53,
+   "high": 171.72,
+   "low": 165.66,
    "name": "GPT-6.2 Sol",
    "org": "OpenAI"
   },
   {
    "date": "2026-09-29",
-   "eci": 167.9,
-   "high": 170.86,
-   "low": 165.25,
+   "eci": 168.29,
+   "high": 171.34,
+   "low": 165.57,
    "name": "GPT-6.1 Sol",
    "org": "OpenAI"
   },
   {
    "date": "2026-09-22",
-   "eci": 167.79,
-   "high": 170.73,
-   "low": 165.2,
+   "eci": 168.18,
+   "high": 171.17,
+   "low": 165.52,
    "name": "Claude Opus 5.5",
    "org": "Anthropic"
   },
   {
    "date": "2026-10-26",
-   "eci": 166.77,
-   "high": 169.73,
-   "low": 164.15,
+   "eci": 167.06,
+   "high": 170.05,
+   "low": 164.38,
    "name": "GPT-6.1 Terra",
    "org": "OpenAI"
   },
   {
    "date": "2026-10-13",
-   "eci": 166.1,
-   "high": 168.87,
-   "low": 163.58,
+   "eci": 166.47,
+   "high": 169.34,
+   "low": 163.94,
    "name": "Gemini 4 Argon",
    "org": "Google DeepMind"
   },
   {
    "date": "2026-09-01",
-   "eci": 166.05,
-   "high": 168.8,
-   "low": 163.65,
+   "eci": 166.36,
+   "high": 169.15,
+   "low": 163.81,
    "name": "Claude Fable 5.1",
    "org": "Anthropic"
   }
  ],
- "fetched": "2026-12-18",
+ "fetched": "2026-12-19",
  "field_since": "2026-09-01",
  "missing_benchmarks": [],
  "models": {
+  "Ergo": {
+   "benchmarks": 8,
+   "org": "Amazon",
+   "price": null,
+   "released": "2026-12-01"
+  },
   "Muse-Spark-Open-816B-A42B": {
    "benchmarks": 11,
    "org": "Meta AI",
@@ -503,6 +509,10 @@
    }
   },
   "APEX-Agents": {
+   "Ergo": {
+    "effort": "",
+    "score": 0.5720000000000001
+   },
    "Muse-Spark-Open-816B-A42B": {
     "effort": "unknown",
     "score": 0.334
@@ -621,6 +631,10 @@
    }
   },
   "ARC-AGI-2": {
+   "Ergo": {
+    "effort": "",
+    "score": 0.5541666666666667
+   },
    "Muse-Spark-Open-816B-A42B": {
     "effort": "xhigh",
     "score": 0.575
@@ -711,6 +725,10 @@
    }
   },
   "CritPt v2": {
+   "Ergo": {
+    "effort": "",
+    "score": 0.617142857142857
+   },
    "Muse-Spark-Open-816B-A42B": {
     "effort": "xhigh",
     "score": 0.525714285714286
@@ -929,6 +947,10 @@
    }
   },
   "FrontierMath Tier 4": {
+   "Ergo": {
+    "effort": "",
+    "score": 0.5121951219512195
+   },
    "Muse-Spark-Open-816B-A42B": {
     "effort": "xhigh",
     "score": 0.3170731707317073
@@ -1047,6 +1069,10 @@
    }
   },
   "FrontierMath Tiers 1-3": {
+   "Ergo": {
+    "effort": "",
+    "score": 0.6982456140350877
+   },
    "Muse-Spark-Open-816B-A42B": {
     "effort": "xhigh",
     "score": 0.6982456140350877
@@ -1309,6 +1335,10 @@
    }
   },
   "GPQA Diamond": {
+   "Ergo": {
+    "effort": "",
+    "score": 0.9154040404040404
+   },
    "Muse-Spark-Open-816B-A42B": {
     "effort": "xhigh",
     "score": 0.8857323232323232
@@ -1599,6 +1629,10 @@
    }
   },
   "OTIS Mock AIME": {
+   "Ergo": {
+    "effort": "",
+    "score": 0.9722222222222222
+   },
    "Muse-Spark-Open-816B-A42B": {
     "effort": "xhigh",
     "score": 0.9805555555555555
@@ -1963,6 +1997,10 @@
    }
   },
   "SimpleQA Verified": {
+   "Ergo": {
+    "effort": "",
+    "score": 0.393
+   },
    "Muse-Spark-Open-816B-A42B": {
     "effort": "xhigh",
     "score": 0.566
