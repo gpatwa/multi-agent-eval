@@ -97,7 +97,7 @@
    "org": "Anthropic"
   }
  ],
- "fetched": "2026-12-19",
+ "fetched": "2026-12-20",
  "field_since": "2026-09-01",
  "missing_benchmarks": [],
  "models": {
@@ -177,9 +177,9 @@
    "benchmarks": 12,
    "org": "DeepSeek",
    "price": {
-    "in": 0.1,
+    "in": 0.098,
     "openrouter_id": "deepseek/deepseek-v4.1-flash-1017",
-    "out": 0.4
+    "out": 0.294
    },
    "released": "2026-10-17"
   },
