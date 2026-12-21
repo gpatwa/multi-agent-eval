@@ -97,7 +97,7 @@
    "org": "Anthropic"
   }
  ],
- "fetched": "2026-12-20",
+ "fetched": "2026-12-21",
  "field_since": "2026-09-01",
  "missing_benchmarks": [],
  "models": {
@@ -167,9 +167,9 @@
    "benchmarks": 15,
    "org": "DeepSeek",
    "price": {
-    "in": 0.05,
+    "in": 0.13,
     "openrouter_id": "deepseek/deepseek-v4.1-flash",
-    "out": 0.48
+    "out": 0.59
    },
    "released": "2026-09-09"
   },
@@ -214,7 +214,7 @@
    "released": "2026-11-10"
   },
   "gemini-4-hydrogen": {
-   "benchmarks": 15,
+   "benchmarks": 16,
    "org": "Google DeepMind",
    "price": {
     "in": 1.5,
@@ -337,9 +337,9 @@
    "benchmarks": 8,
    "org": "Moonshot",
    "price": {
-    "in": 0.207,
+    "in": 0.2298,
     "openrouter_id": "moonshotai/kimi-k3.1-pro",
-    "out": 8.1
+    "out": 8.991
    },
    "released": "2026-10-23"
   },
@@ -1565,6 +1565,10 @@
    },
    "gemini-4-argon": {
     "effort": "high",
+    "score": 0.5888888888888889
+   },
+   "gemini-4-hydrogen": {
+    "effort": "xhigh",
     "score": 0.5888888888888889
    },
    "gemini-4-neon": {
