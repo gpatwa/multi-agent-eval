@@ -1,103 +1,103 @@
 {
  "eci": [
   {
+   "date": "2026-12-21",
+   "eci": 177.39,
+   "high": 182.81,
+   "low": 172.72,
+   "name": "GPT-Ada",
+   "org": "OpenAI"
+  },
+  {
    "date": "2026-12-11",
-   "eci": 174.7,
-   "high": 178.85,
-   "low": 171.04,
+   "eci": 174.75,
+   "high": 179.36,
+   "low": 170.83,
    "name": "GPT-6.3 Astra",
    "org": "OpenAI"
   },
   {
    "date": "2026-11-09",
-   "eci": 172.51,
-   "high": 176.05,
-   "low": 169.33,
+   "eci": 172.11,
+   "high": 175.93,
+   "low": 168.85,
    "name": "Claude Fable 5.2",
    "org": "Anthropic"
   },
   {
    "date": "2026-11-17",
-   "eci": 170.9,
-   "high": 174.29,
-   "low": 167.9,
+   "eci": 171.07,
+   "high": 174.76,
+   "low": 167.85,
    "name": "GPT-6.2 Astra",
    "org": "OpenAI"
   },
   {
    "date": "2026-11-18",
-   "eci": 170.46,
-   "high": 173.8,
-   "low": 167.55,
+   "eci": 170.9,
+   "high": 174.39,
+   "low": 167.74,
    "name": "Gemini 4 Neon",
    "org": "Google DeepMind"
   },
   {
-   "date": "2026-09-03",
-   "eci": 169.14,
-   "high": 172.22,
-   "low": 166.38,
-   "name": "GPT-6 Astra",
-   "org": "OpenAI"
-  },
-  {
    "date": "2026-11-10",
-   "eci": 169.05,
-   "high": 172.18,
-   "low": 166.2,
+   "eci": 169.62,
+   "high": 172.99,
+   "low": 166.61,
    "name": "Gemini 4 Carbon",
    "org": "Google DeepMind"
   },
   {
+   "date": "2026-09-03",
+   "eci": 169.43,
+   "high": 172.73,
+   "low": 166.54,
+   "name": "GPT-6 Astra",
+   "org": "OpenAI"
+  },
+  {
    "date": "2026-11-17",
-   "eci": 168.53,
-   "high": 171.72,
-   "low": 165.66,
+   "eci": 169.37,
+   "high": 172.78,
+   "low": 166.35,
    "name": "GPT-6.2 Sol",
    "org": "OpenAI"
   },
   {
-   "date": "2026-09-29",
-   "eci": 168.29,
-   "high": 171.34,
-   "low": 165.57,
-   "name": "GPT-6.1 Sol",
-   "org": "OpenAI"
-  },
-  {
    "date": "2026-09-22",
-   "eci": 168.18,
-   "high": 171.17,
-   "low": 165.52,
+   "eci": 168.29,
+   "high": 171.56,
+   "low": 165.48,
    "name": "Claude Opus 5.5",
    "org": "Anthropic"
   },
   {
+   "date": "2026-09-29",
+   "eci": 168.02,
+   "high": 171.22,
+   "low": 165.2,
+   "name": "GPT-6.1 Sol",
+   "org": "OpenAI"
+  },
+  {
    "date": "2026-10-26",
-   "eci": 167.06,
-   "high": 170.05,
-   "low": 164.38,
+   "eci": 167.51,
+   "high": 170.75,
+   "low": 164.66,
    "name": "GPT-6.1 Terra",
    "org": "OpenAI"
   },
   {
    "date": "2026-10-13",
-   "eci": 166.47,
-   "high": 169.34,
-   "low": 163.94,
+   "eci": 166.49,
+   "high": 169.39,
+   "low": 163.85,
    "name": "Gemini 4 Argon",
    "org": "Google DeepMind"
-  },
-  {
-   "date": "2026-09-01",
-   "eci": 166.36,
-   "high": 169.15,
-   "low": 163.81,
-   "name": "Claude Fable 5.1",
-   "org": "Anthropic"
   }
  ],
- "fetched": "2026-12-21",
+ "fetched": "2026-12-22",
  "field_since": "2026-09-01",
  "missing_benchmarks": [],
  "models": {

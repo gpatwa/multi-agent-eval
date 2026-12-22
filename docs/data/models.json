@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "models": [
     {
       "vendor": "OpenAI",
@@ -196,6 +196,24 @@
       "price": "$1.50 / $7.50",
       "note": "Google's speed-and-efficiency Gemini 4 model for everyday coding and agentic workflows. Not tested here. Price as checked 2026-12-16.",
       "source": "https://aistudio.google.com/docs/models/gemini-4-hydrogen"
+    },
+    {
+      "vendor": "Anthropic",
+      "name": "Claude Opus 5.6",
+      "id": "claude-opus-5-6",
+      "status": "latest",
+      "released": "2026-12-21",
+      "price": "$4 / $20",
+      "source": "https://platform.claude.com/docs/en/models/opus-5-6/overview"
+    },
+    {
+      "vendor": "Anthropic",
+      "name": "Claude Sonnet 5.6",
+      "id": "claude-sonnet-5-6",
+      "status": "latest",
+      "released": "2026-12-21",
+      "price": "$2 / $10",
+      "source": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
     }
   ],
   "claims": [
@@ -577,16 +595,14 @@
       "kind": "independent",
       "title": "Artificial Analysis, low effort",
       "vendor": "Artificial Analysis",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "effort": "low",
       "models": [
-        "Opus 5.5",
         "GPT-6.3 Astra",
         "Gemini 4 Carbon"
       ],
       "model_ids": {
-        "Opus 5.5": "claude-opus-5-5",
         "GPT-6.3 Astra": "gpt-6-3-astra",
         "Gemini 4 Carbon": "gemini-4-carbon"
       },
@@ -595,7 +611,6 @@
           "benchmark": "Intelligence Index",
           "area": "Composite of AA's evaluations",
           "scores": {
-            "Opus 5.5": "31.8",
             "GPT-6.3 Astra": "38.6",
             "Gemini 4 Carbon": "50.2"
           }
@@ -604,7 +619,6 @@
           "benchmark": "AutomationBench-AA",
           "area": "Business workflows",
           "scores": {
-            "Opus 5.5": "46.9%",
             "GPT-6.3 Astra": "61.0%",
             "Gemini 4 Carbon": "75.6%"
           }
@@ -613,8 +627,7 @@
           "benchmark": "AA-Briefcase",
           "area": "Knowledge work (Elo-style)",
           "scores": {
-            "Opus 5.5": "1276",
-            "GPT-6.3 Astra": "1168",
+            "GPT-6.3 Astra": "1167",
             "Gemini 4 Carbon": "1567"
           }
         },
@@ -622,14 +635,13 @@
           "benchmark": "Terminal-Bench-Science 0.1",
           "area": "Agentic scientific research",
           "scores": {
-            "Opus 5.5": "24.3%",
             "GPT-6.3 Astra": "41.9%",
             "Gemini 4 Carbon": "61.9%"
           }
         }
       ],
       "caveats": [
-        "Independent: Artificial Analysis runs these evaluations itself and names the variants (Opus 5.5: Claude Opus 5.5 (Low, Default Fallback); GPT-6.3 Astra: GPT-6.3 Astra (Low); Gemini 4 Carbon: Gemini 4 Carbon (Low)).",
+        "Independent: Artificial Analysis runs these evaluations itself and names the variants (GPT-6.3 Astra: GPT-6.3 Astra (Low); Gemini 4 Carbon: Gemini 4 Carbon (Low)).",
         "Artificial Analysis lists GPT-6.3 Astra (not the GPT-6 Astra our own runs used), so it is a different version from our measured model.",
         "Our own run used low effort, so this is the table to compare against."
       ]
@@ -638,16 +650,14 @@
       "kind": "independent",
       "title": "Artificial Analysis, high effort",
       "vendor": "Artificial Analysis",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "effort": "high",
       "models": [
-        "Opus 5.5",
         "GPT-6.3 Astra",
         "Gemini 4 Carbon"
       ],
       "model_ids": {
-        "Opus 5.5": "claude-opus-5-5",
         "GPT-6.3 Astra": "gpt-6-3-astra",
         "Gemini 4 Carbon": "gemini-4-carbon"
       },
@@ -656,7 +666,6 @@
           "benchmark": "Intelligence Index",
           "area": "Composite of AA's evaluations",
           "scores": {
-            "Opus 5.5": "47.6",
             "GPT-6.3 Astra": "57.6",
             "Gemini 4 Carbon": "55.1"
           }
@@ -665,7 +674,6 @@
           "benchmark": "AutomationBench-AA",
           "area": "Business workflows",
           "scores": {
-            "Opus 5.5": "54.7%",
             "GPT-6.3 Astra": "77.7%",
             "Gemini 4 Carbon": "77.5%"
           }
@@ -674,8 +682,7 @@
           "benchmark": "AA-Briefcase",
           "area": "Knowledge work (Elo-style)",
           "scores": {
-            "Opus 5.5": "1675",
-            "GPT-6.3 Astra": "1644",
+            "GPT-6.3 Astra": "1645",
             "Gemini 4 Carbon": "1611"
           }
         },
@@ -683,14 +690,13 @@
           "benchmark": "Terminal-Bench-Science 0.1",
           "area": "Agentic scientific research",
           "scores": {
-            "Opus 5.5": "49.0%",
             "GPT-6.3 Astra": "78.1%",
             "Gemini 4 Carbon": "64.8%"
           }
         }
       ],
       "caveats": [
-        "Independent: Artificial Analysis runs these evaluations itself and names the variants (Opus 5.5: Claude Opus 5.5 (High, Default Fallback); GPT-6.3 Astra: GPT-6.3 Astra (High); Gemini 4 Carbon: Gemini 4 Carbon (High)).",
+        "Independent: Artificial Analysis runs these evaluations itself and names the variants (GPT-6.3 Astra: GPT-6.3 Astra (High); Gemini 4 Carbon: Gemini 4 Carbon (High)).",
         "Artificial Analysis lists GPT-6.3 Astra (not the GPT-6 Astra our own runs used), so it is a different version from our measured model.",
         "Effort labels are Artificial Analysis's. Our own run used low effort; compare only against the low-effort table."
       ]
@@ -699,16 +705,14 @@
       "kind": "independent",
       "title": "Artificial Analysis, highest effort listed",
       "vendor": "Artificial Analysis",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "effort": "highest",
       "models": [
-        "Opus 5.5",
         "GPT-6.3 Astra",
         "Gemini 4 Carbon"
       ],
       "model_ids": {
-        "Opus 5.5": "claude-opus-5-5",
         "GPT-6.3 Astra": "gpt-6-3-astra",
         "Gemini 4 Carbon": "gemini-4-carbon"
       },
@@ -717,7 +721,6 @@
           "benchmark": "Intelligence Index",
           "area": "Composite of AA's evaluations",
           "scores": {
-            "Opus 5.5": "55.1",
             "GPT-6.3 Astra": "61.5",
             "Gemini 4 Carbon": "55.1"
           }
@@ -726,7 +729,6 @@
           "benchmark": "AutomationBench-AA",
           "area": "Business workflows",
           "scores": {
-            "Opus 5.5": "64.7%",
             "GPT-6.3 Astra": "82.4%",
             "Gemini 4 Carbon": "77.5%"
           }
@@ -735,8 +737,7 @@
           "benchmark": "AA-Briefcase",
           "area": "Knowledge work (Elo-style)",
           "scores": {
-            "Opus 5.5": "1789",
-            "GPT-6.3 Astra": "1750",
+            "GPT-6.3 Astra": "1748",
             "Gemini 4 Carbon": "1611"
           }
         },
@@ -744,14 +745,13 @@
           "benchmark": "Terminal-Bench-Science 0.1",
           "area": "Agentic scientific research",
           "scores": {
-            "Opus 5.5": "59.0%",
             "GPT-6.3 Astra": "82.9%",
             "Gemini 4 Carbon": "64.8%"
           }
         }
       ],
       "caveats": [
-        "Independent: Artificial Analysis runs these evaluations itself and names the variants (Opus 5.5: Claude Opus 5.5 (Max, Default Fallback); GPT-6.3 Astra: GPT-6.3 Astra (Max); Gemini 4 Carbon: Gemini 4 Carbon (High)).",
+        "Independent: Artificial Analysis runs these evaluations itself and names the variants (GPT-6.3 Astra: GPT-6.3 Astra (Max); Gemini 4 Carbon: Gemini 4 Carbon (High)).",
         "Artificial Analysis lists GPT-6.3 Astra (not the GPT-6 Astra our own runs used), so it is a different version from our measured model.",
         "Effort labels are Artificial Analysis's. Our own run used low effort; compare only against the low-effort table."
       ]
@@ -786,7 +786,8 @@
   "unreviewed": {
     "OpenAI": [
       "gpt-5.6-cyber",
-      "gpt-6-cyber"
+      "gpt-6-cyber",
+      "gpt-6.2-cyber"
     ],
     "Google": [
       "gemini-25-flash",
