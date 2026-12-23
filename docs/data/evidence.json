@@ -2,107 +2,107 @@
  "eci": [
   {
    "date": "2026-12-21",
-   "eci": 177.39,
-   "high": 182.81,
-   "low": 172.72,
+   "eci": 177.25,
+   "high": 182.73,
+   "low": 172.55,
    "name": "GPT-Ada",
    "org": "OpenAI"
   },
   {
+   "date": "2026-12-21",
+   "eci": 174.7,
+   "high": 180.18,
+   "low": 169.98,
+   "name": "Claude Opus 5.6",
+   "org": "Anthropic"
+  },
+  {
    "date": "2026-12-11",
-   "eci": 174.75,
-   "high": 179.36,
-   "low": 170.83,
+   "eci": 174.66,
+   "high": 179.24,
+   "low": 170.54,
    "name": "GPT-6.3 Astra",
    "org": "OpenAI"
   },
   {
    "date": "2026-11-09",
-   "eci": 172.11,
-   "high": 175.93,
-   "low": 168.85,
+   "eci": 172.09,
+   "high": 175.92,
+   "low": 168.64,
    "name": "Claude Fable 5.2",
    "org": "Anthropic"
   },
   {
    "date": "2026-11-17",
-   "eci": 171.07,
-   "high": 174.76,
-   "low": 167.85,
+   "eci": 171.04,
+   "high": 174.69,
+   "low": 167.78,
    "name": "GPT-6.2 Astra",
    "org": "OpenAI"
   },
   {
    "date": "2026-11-18",
-   "eci": 170.9,
-   "high": 174.39,
-   "low": 167.74,
+   "eci": 170.89,
+   "high": 174.55,
+   "low": 167.62,
    "name": "Gemini 4 Neon",
    "org": "Google DeepMind"
   },
   {
    "date": "2026-11-10",
-   "eci": 169.62,
-   "high": 172.99,
-   "low": 166.61,
+   "eci": 169.61,
+   "high": 173.11,
+   "low": 166.55,
    "name": "Gemini 4 Carbon",
    "org": "Google DeepMind"
   },
   {
    "date": "2026-09-03",
    "eci": 169.43,
-   "high": 172.73,
-   "low": 166.54,
+   "high": 172.84,
+   "low": 166.37,
    "name": "GPT-6 Astra",
    "org": "OpenAI"
   },
   {
    "date": "2026-11-17",
-   "eci": 169.37,
-   "high": 172.78,
-   "low": 166.35,
+   "eci": 169.33,
+   "high": 172.89,
+   "low": 166.13,
    "name": "GPT-6.2 Sol",
    "org": "OpenAI"
   },
   {
+   "date": "2026-12-21",
+   "eci": 168.94,
+   "high": 172.79,
+   "low": 165.36,
+   "name": "Claude Sonnet 5.6",
+   "org": "Anthropic"
+  },
+  {
    "date": "2026-09-22",
    "eci": 168.29,
-   "high": 171.56,
-   "low": 165.48,
+   "high": 171.53,
+   "low": 165.35,
    "name": "Claude Opus 5.5",
    "org": "Anthropic"
   },
   {
    "date": "2026-09-29",
-   "eci": 168.02,
-   "high": 171.22,
-   "low": 165.2,
+   "eci": 168.0,
+   "high": 171.29,
+   "low": 165.1,
    "name": "GPT-6.1 Sol",
    "org": "OpenAI"
-  },
-  {
-   "date": "2026-10-26",
-   "eci": 167.51,
-   "high": 170.75,
-   "low": 164.66,
-   "name": "GPT-6.1 Terra",
-   "org": "OpenAI"
-  },
-  {
-   "date": "2026-10-13",
-   "eci": 166.49,
-   "high": 169.39,
-   "low": 163.85,
-   "name": "Gemini 4 Argon",
-   "org": "Google DeepMind"
   }
  ],
- "fetched": "2026-12-22",
+ "fetched": "2026-12-23",
  "field_since": "2026-09-01",
  "missing_benchmarks": [],
  "models": {
   "Ergo": {
-   "benchmarks": 8,
+   "benchmarks": 9,
    "org": "Amazon",
    "price": null,
    "released": "2026-12-01"
@@ -327,9 +327,9 @@
    "benchmarks": 9,
    "org": "Thinking Machines",
    "price": {
-    "in": 0.0248,
+    "in": 0.06,
     "openrouter_id": "thinkingmachines/inkling-2-mini",
-    "out": 0.099
+    "out": 0.24
    },
    "released": "2026-11-20"
   },
@@ -337,9 +337,9 @@
    "benchmarks": 8,
    "org": "Moonshot",
    "price": {
-    "in": 0.2298,
+    "in": 0.3,
     "openrouter_id": "moonshotai/kimi-k3.1-pro",
-    "out": 8.991
+    "out": 8.0
    },
    "released": "2026-10-23"
   },
@@ -847,6 +847,10 @@
    }
   },
   "CursorBench": {
+   "Ergo": {
+    "effort": "",
+    "score": 0.466
+   },
    "claude-fable-5-2": {
     "effort": "max",
     "score": 0.613

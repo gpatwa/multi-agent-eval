@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "models": [
     {
       "vendor": "OpenAI",
@@ -595,7 +595,7 @@
       "kind": "independent",
       "title": "Artificial Analysis, low effort",
       "vendor": "Artificial Analysis",
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "effort": "low",
       "models": [
@@ -650,7 +650,7 @@
       "kind": "independent",
       "title": "Artificial Analysis, high effort",
       "vendor": "Artificial Analysis",
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "effort": "high",
       "models": [
@@ -705,7 +705,7 @@
       "kind": "independent",
       "title": "Artificial Analysis, highest effort listed",
       "vendor": "Artificial Analysis",
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "effort": "highest",
       "models": [
