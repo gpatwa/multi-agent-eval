@@ -97,7 +97,7 @@
    "org": "OpenAI"
   }
  ],
- "fetched": "2026-12-23",
+ "fetched": "2026-12-24",
  "field_since": "2026-09-01",
  "missing_benchmarks": [],
  "models": {
@@ -327,9 +327,9 @@
    "benchmarks": 9,
    "org": "Thinking Machines",
    "price": {
-    "in": 0.06,
+    "in": 0.0248,
     "openrouter_id": "thinkingmachines/inkling-2-mini",
-    "out": 0.24
+    "out": 0.099
    },
    "released": "2026-11-20"
   },

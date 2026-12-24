@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "models": [
     {
       "vendor": "OpenAI",
@@ -595,7 +595,7 @@
       "kind": "independent",
       "title": "Artificial Analysis, low effort",
       "vendor": "Artificial Analysis",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "effort": "low",
       "models": [
@@ -612,7 +612,7 @@
           "area": "Composite of AA's evaluations",
           "scores": {
             "GPT-6.3 Astra": "38.6",
-            "Gemini 4 Carbon": "50.2"
+            "Gemini 4 Carbon": "50.3"
           }
         },
         {
@@ -636,7 +636,7 @@
           "area": "Agentic scientific research",
           "scores": {
             "GPT-6.3 Astra": "41.9%",
-            "Gemini 4 Carbon": "61.9%"
+            "Gemini 4 Carbon": "62.4%"
           }
         }
       ],
@@ -650,7 +650,7 @@
       "kind": "independent",
       "title": "Artificial Analysis, high effort",
       "vendor": "Artificial Analysis",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "effort": "high",
       "models": [
@@ -667,7 +667,7 @@
           "area": "Composite of AA's evaluations",
           "scores": {
             "GPT-6.3 Astra": "57.6",
-            "Gemini 4 Carbon": "55.1"
+            "Gemini 4 Carbon": "55.3"
           }
         },
         {
@@ -691,7 +691,7 @@
           "area": "Agentic scientific research",
           "scores": {
             "GPT-6.3 Astra": "78.1%",
-            "Gemini 4 Carbon": "64.8%"
+            "Gemini 4 Carbon": "65.7%"
           }
         }
       ],
@@ -705,7 +705,7 @@
       "kind": "independent",
       "title": "Artificial Analysis, highest effort listed",
       "vendor": "Artificial Analysis",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "effort": "highest",
       "models": [
@@ -722,7 +722,7 @@
           "area": "Composite of AA's evaluations",
           "scores": {
             "GPT-6.3 Astra": "61.5",
-            "Gemini 4 Carbon": "55.1"
+            "Gemini 4 Carbon": "55.3"
           }
         },
         {
@@ -746,7 +746,7 @@
           "area": "Agentic scientific research",
           "scores": {
             "GPT-6.3 Astra": "82.9%",
-            "Gemini 4 Carbon": "64.8%"
+            "Gemini 4 Carbon": "65.7%"
           }
         }
       ],
