@@ -97,7 +97,7 @@
    "org": "OpenAI"
   }
  ],
- "fetched": "2026-12-24",
+ "fetched": "2026-12-25",
  "field_since": "2026-09-01",
  "missing_benchmarks": [],
  "models": {
@@ -1902,7 +1902,7 @@
     "score": 0.577546296296296
    },
    "kimi-k3.1-pro": {
-    "effort": "unknown",
+    "effort": "max",
     "score": 0.607638888888889
    },
    "mistral-large-4-0": {
