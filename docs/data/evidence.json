@@ -97,7 +97,7 @@
    "org": "OpenAI"
   }
  ],
- "fetched": "2026-12-25",
+ "fetched": "2026-12-26",
  "field_since": "2026-09-01",
  "missing_benchmarks": [],
  "models": {
@@ -167,9 +167,9 @@
    "benchmarks": 15,
    "org": "DeepSeek",
    "price": {
-    "in": 0.13,
+    "in": 0.05,
     "openrouter_id": "deepseek/deepseek-v4.1-flash",
-    "out": 0.59
+    "out": 0.24
    },
    "released": "2026-09-09"
   },
@@ -177,9 +177,9 @@
    "benchmarks": 12,
    "org": "DeepSeek",
    "price": {
-    "in": 0.098,
+    "in": 0.045,
     "openrouter_id": "deepseek/deepseek-v4.1-flash-1017",
-    "out": 0.294
+    "out": 0.25
    },
    "released": "2026-10-17"
   },
