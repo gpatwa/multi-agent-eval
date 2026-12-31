@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "models": [
     {
       "vendor": "OpenAI",
@@ -595,7 +595,7 @@
       "kind": "independent",
       "title": "Artificial Analysis, low effort",
       "vendor": "Artificial Analysis",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "effort": "low",
       "models": [
@@ -628,7 +628,7 @@
           "area": "Knowledge work (Elo-style)",
           "scores": {
             "GPT-6.3 Astra": "1167",
-            "Gemini 4 Carbon": "1567"
+            "Gemini 4 Carbon": "1556"
           }
         },
         {
@@ -650,7 +650,7 @@
       "kind": "independent",
       "title": "Artificial Analysis, high effort",
       "vendor": "Artificial Analysis",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "effort": "high",
       "models": [
@@ -683,7 +683,7 @@
           "area": "Knowledge work (Elo-style)",
           "scores": {
             "GPT-6.3 Astra": "1645",
-            "Gemini 4 Carbon": "1602"
+            "Gemini 4 Carbon": "1603"
           }
         },
         {
@@ -705,7 +705,7 @@
       "kind": "independent",
       "title": "Artificial Analysis, highest effort listed",
       "vendor": "Artificial Analysis",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "effort": "highest",
       "models": [
@@ -737,8 +737,8 @@
           "benchmark": "AA-Briefcase",
           "area": "Knowledge work (Elo-style)",
           "scores": {
-            "GPT-6.3 Astra": "1748",
-            "Gemini 4 Carbon": "1602"
+            "GPT-6.3 Astra": "1747",
+            "Gemini 4 Carbon": "1603"
           }
         },
         {
