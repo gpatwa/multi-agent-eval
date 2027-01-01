@@ -29,6 +29,8 @@ _PROVIDERS: dict[str, tuple[str, str, str | None]] = {
     "groq": ("eval_agents.providers.aggregator_providers", "GroqProvider", "GROQ_API_KEY"),
     "fireworks": ("eval_agents.providers.aggregator_providers", "FireworksProvider", "FIREWORKS_API_KEY"),
     "deepinfra": ("eval_agents.providers.aggregator_providers", "DeepInfraProvider", "DEEPINFRA_API_KEY"),
+    "cheaper-inference": ("eval_agents.providers.aggregator_providers", "CheaperInferenceProvider", "CHEAPER_INFERENCE_API_KEY"),
+    "freeai": ("eval_agents.providers.aggregator_providers", "FreeAIProvider", "FREEAI_API_KEY"),
     # Open-weight models (all OpenAI-compatible; see open_weight_providers.py)
     "moonshot": ("eval_agents.providers.open_weight_providers", "MoonshotProvider", "MOONSHOT_API_KEY"),
     "qwen": ("eval_agents.providers.open_weight_providers", "QwenProvider", "DASHSCOPE_API_KEY"),

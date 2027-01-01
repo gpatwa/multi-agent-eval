@@ -532,6 +532,8 @@ aggregator or self-hosting).
 | `groq` | `GROQ_API_KEY` | fastest inference, generous free tier |
 | `fireworks` | `FIREWORKS_API_KEY` | open-weight focus, tuning support |
 | `deepinfra` | `DEEPINFRA_API_KEY` | low prices on open weights |
+| `cheaper-inference` | `CHEAPER_INFERENCE_API_KEY` | paid, requests the specified model with model lock |
+| `freeai` | `FREEAI_API_KEY` | free Auto routes, underlying model can vary |
 
 [config.triage.oneaccount.yaml](config.triage.oneaccount.yaml) runs six
 candidates — Llama, Kimi, Qwen, DeepSeek, GLM, and Claude as a closed-model
@@ -543,6 +545,26 @@ Trade-off: you inherit the aggregator's routing, uptime, and margin, and its
 per-token price sits a little above going direct. For a benchmark harness
 that's the right trade; for production volume, go direct to whichever model
 wins.
+
+To compare a named model with a routed service, add either or both entries
+under `candidates` in your own config and keep your judge. Set the matching
+keys in the environment or `.env`. These two providers use fixed endpoints.
+Unset `OPENAI_CUSTOM_HEADERS`. Use `effort: null` to opt out of any global
+reasoning effort setting for these candidates.
+
+```yaml
+candidates:
+  - {name: mini, provider: cheaper-inference, model: gpt-4.1-mini, effort: null}
+  - {name: auto-chat, provider: freeai, model: "auto/chat:free", effort: null}
+```
+
+The [Cheaper Inference](https://www.cheaperinference.com/api-reference)
+adapter requests model lock and disables optional workspace techniques.
+Use current per-million token rates in `scorecard.pricing` for `mini`.
+[FreeAI](https://www.freeai.com/docs) can switch models between requests,
+including tool turns. The score for `auto-chat` measures the routing service.
+Both services receive prompts and tool data. Some [FreeAI providers](https://www.freeai.com/privacy)
+may train on that data. Use public or synthetic tasks.
 
 ### Local / self-hosted (no account at all)
 
@@ -587,8 +609,7 @@ against the vendor's pricing page when a run informs a real decision.
 
 ## Managing the provider roster
 
-With 20 registered providers and 14 config files, two small scripts remove
-the repetitive parts of keeping them current:
+Two scripts help keep the provider roster and configs current.
 
 **`scripts/provider_status.py`** — one command instead of a fresh audit
 script every time: which providers have credentials set, which vendor CLIs
