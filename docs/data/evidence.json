@@ -97,7 +97,7 @@
    "org": "OpenAI"
   }
  ],
- "fetched": "2026-12-29",
+ "fetched": "2027-01-01",
  "field_since": "2026-09-01",
  "missing_benchmarks": [],
  "models": {
@@ -167,9 +167,9 @@
    "benchmarks": 15,
    "org": "DeepSeek",
    "price": {
-    "in": 0.05,
+    "in": 0.13,
     "openrouter_id": "deepseek/deepseek-v4.1-flash",
-    "out": 0.24
+    "out": 0.59
    },
    "released": "2026-09-09"
   },
@@ -187,9 +187,9 @@
    "benchmarks": 19,
    "org": "Google DeepMind",
    "price": {
-    "in": 0.825,
+    "in": 1.65,
     "openrouter_id": "google/gemini-3.8-flash",
-    "out": 4.125
+    "out": 8.25
    },
    "released": "2026-09-02"
   },
