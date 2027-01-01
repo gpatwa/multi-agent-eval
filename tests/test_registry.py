@@ -29,6 +29,8 @@ _SAMPLE_MODEL = {
     "groq": "llama-4-maverick-17b-128e-instruct",
     "fireworks": "accounts/fireworks/models/llama4-maverick-instruct-basic",
     "deepinfra": "meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+    "cheaper-inference": "gpt-4.1-mini",
+    "freeai": "auto/chat:free",
     "moonshot": "kimi-k3",
     "qwen": "qwen3.8-max-0902",
     "deepseek": "deepseek-v4-pro",
